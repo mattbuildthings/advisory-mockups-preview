@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>5 mẫu giao diện để Mẹ xem thử</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fcfaf5;
+    color: #1a3300;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 16px 56px;
+  }
+  header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1.5px dashed #9aa38e;
+  }
+  .eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    color: #8a3517;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .lead {
+    margin: 0;
+    color: #45543a;
+    max-width: 62ch;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #fff;
+    border: 1.5px dashed #9aa38e;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 10px;
+    border: 1px solid #d9d3c4;
+    display: block;
+  }
+  .num {
+    display: inline-block;
+    background: #ffe95c;
+    color: #1a3300;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+  .card h2 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .card p {
+    margin: 0;
+    font-size: 16px;
+    color: #45543a;
+  }
+  .btn {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #1a3300;
+    color: #ffe95c;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,.35);
+  }
+  .btn:hover { filter: brightness(1.15); }
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1.5px dashed #9aa38e;
+    font-size: 15px;
+    color: #45543a;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Bản xem thử nội bộ</p>
+    <h1>5 mẫu giao diện cho trang web</h1>
+    <p class="lead">Mẹ bấm vào từng mẫu bên dưới để xem thử trên điện thoại hoặc máy tính. Trong mỗi mẫu đều bấm thử được bài kiểm tra 9 câu và thanh chia phòng theo tháng / theo đêm. Xem xong Mẹ bấm nút <b>← 5 mẫu</b> ở góc dưới bên trái để quay lại đây.</p>
+  </header>
+
+  <section class="grid" aria-label="Danh sách 5 mẫu giao diện">
+    <article class="card">
+      <a href="./mockup-1-sketchbook-elevated.html"><img class="thumb" src="./assets/preview-m1.jpg" alt="Mẫu 1: Sổ tay vẽ tay nâng cấp"></a>
+      <span class="num">Mẫu 1 · Gần với bản hiện tại nhất</span>
+      <h2>Sổ tay vẽ tay (Sketchbook Atelier)</h2>
+      <p>Giữ nguyên màu giấy kem, mực xanh và bút dạ quang vàng. Nét vẽ Nhà thờ Đức Bà tự vẽ, bài kiểm tra nằm ngay đầu trang, và có ô phòng bấm đổi Theo tháng / Theo đêm.</p>
+      <a class="btn" href="./mockup-1-sketchbook-elevated.html">Mở xem Mẫu 1</a>
+    </article>
+
+    <article class="card">
+      <a href="./mockup-2-saigon-monograph.html"><img class="thumb" src="./assets/preview-m2.jpg" alt="Mẫu 2: Tạp chí kiến trúc Sài Gòn"></a>
+      <span class="num">Mẫu 2 · Ấm áp, giống sách báo</span>
+      <h2>Tạp chí Sài Gòn (Saigon Monograph)</h2>
+      <p>Chữ có chân mềm mại, màu giấy đá ấm và đất nung. Mở đầu bằng ảnh minh hoạ nhà phố có vạch kích thước 5 × 20 m và bảng so sánh theo tháng / theo đêm dễ đọc.</p>
+      <a class="btn" href="./mockup-2-saigon-monograph.html">Mở xem Mẫu 2</a>
+    </article>
+
+    <article class="card">
+      <a href="./mockup-3-drafting-studio.html"><img class="thumb" src="./assets/preview-m3.jpg" alt="Mẫu 3: Bàn vẽ tương tác"></a>
+      <span class="num">Mẫu 3 · Thử số ngay đầu trang</span>
+      <h2>Bàn vẽ kỹ thuật (Drafting Studio)</h2>
+      <p>Khách bấm thử cỡ đất, bề rộng đường và chia phòng ngay trên cùng — mặt cắt tầng và mặt bằng phòng tự vẽ lại theo thời gian thực.</p>
+      <a class="btn" href="./mockup-3-drafting-studio.html">Mở xem Mẫu 3</a>
+    </article>
+
+    <article class="card">
+      <a href="./mockup-4-saigon-courtyard.html"><img class="thumb" src="./assets/preview-m4.jpg" alt="Mẫu 4: Nhà phố cắt lớp từng tầng"></a>
+      <span class="num">Mẫu 4 · Bấm xem từng tầng</span>
+      <h2>Nhà phố Sài Gòn (Sài Gòn Courtyard)</h2>
+      <p>Có hình nhà 4 tầng + tum bấm tách từng tầng để thấy rõ vì sao tầng trệt để xe không tính phòng, còn các tầng trên chia được mấy phòng.</p>
+      <a class="btn" href="./mockup-4-saigon-courtyard.html">Mở xem Mẫu 4</a>
+    </article>
+
+    <article class="card">
+      <a href="./mockup-5-private-dossier.html"><img class="thumb" src="./assets/preview-m5.jpg" alt="Mẫu 5: Hồ sơ tư vấn riêng"></a>
+      <span class="num">Mẫu 5 · Sang trọng, rõ ràng</span>
+      <h2>Hồ sơ tư vấn (Private Advisory Dossier)</h2>
+      <p>Mở đầu bằng khung tối ấm với ảnh nhà phố buổi chiều, kéo xuống là tờ hồ sơ giấy kem sáng rõ, bảng chi phí theo kiểu sổ sách, có nút in và sao chép link.</p>
+      <a class="btn" href="./mockup-5-private-dossier.html">Mở xem Mẫu 5</a>
+    </article>
+  </section>
+
+  <footer>
+    Bản xem thử nội bộ · Mọi con số trong các mẫu đều lấy từ công thức tính của trang web cho căn nhà ví dụ 5 × 20 m ở Phú Nhuận (ví dụ để tham khảo, không phải báo giá hay cam kết).
+  </footer>
+</main>
+</body>
+</html>
