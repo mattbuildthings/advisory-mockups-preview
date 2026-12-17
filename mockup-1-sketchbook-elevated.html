@@ -320,35 +320,40 @@ h1.hero-h .w{display:inline-block}
 .proj-tab:active{transform:translateY(1px)}
 .proj-tab[aria-pressed="true"]{background:var(--ink);color:var(--hl)}
 .proj-tab small{font-weight:500;opacity:.82;font-size:.875rem}
-.proj-grid{margin-top:18px;display:grid;gap:18px;grid-template-columns:1fr}
-@media (min-width:860px){.proj-grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);align-items:start}}
-.proj-stage{position:relative;border-radius:var(--r-panel);overflow:hidden;background:#e4ddcc;border:1.5px solid var(--ink);aspect-ratio:16/10;touch-action:pan-y}
-.proj-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:opacity var(--dur-base) var(--ease-out-expo)}
-.proj-arrow,.proj-zoom{position:absolute;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(26,51,0,.22);transition:transform var(--dur-press)}
+.proj-grid{margin-top:18px;display:grid;gap:16px;grid-template-columns:1fr;align-items:stretch}
+@media (min-width:860px){.proj-grid{grid-template-columns:minmax(0,2.08fr) minmax(260px,0.92fr);gap:18px}}
+.proj-media{display:flex;flex-direction:column;min-width:0}
+.proj-stage{position:relative;border-radius:var(--r-panel);overflow:hidden;background:#1a2114;border:1.5px solid var(--ink);aspect-ratio:16/10;touch-action:pan-y}
+.proj-stage img,.proj-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.proj-arrow,.proj-zoom{position:absolute;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(26,51,0,.22);transition:transform var(--dur-press)}
 .proj-arrow:active,.proj-zoom:active{transform:scale(.95)}
 .proj-prev{left:12px;top:calc(50% - 24px)}
 .proj-next{right:12px;top:calc(50% - 24px)}
 .proj-zoom{top:12px;right:12px;width:44px;height:44px}
-.proj-capbar{position:absolute;left:12px;bottom:12px;background:rgba(26,51,0,.88);color:var(--paper);padding:5px 12px;border-radius:999px;font:500 .875rem/1.3 var(--f-mono)}
-.proj-thumbs{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.proj-capbar{position:absolute;z-index:3;left:12px;bottom:12px;background:rgba(26,51,0,.88);color:var(--paper);padding:5px 12px;border-radius:999px;font:500 .875rem/1.3 var(--f-mono)}
+.proj-thumbs{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.proj-thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .proj-thumb{position:relative;padding:0;border:2.5px solid transparent;border-radius:8px;overflow:hidden;background:#e4ddcc;aspect-ratio:16/10;cursor:pointer;min-height:44px}
-.proj-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.72;transition:opacity var(--dur-fast)}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.74;transition:opacity var(--dur-fast)}
 .proj-thumb[aria-current="true"]{border-color:var(--terracotta)}
 .proj-thumb[aria-current="true"] img{opacity:1}
-.proj-card{padding:22px;display:flex;flex-direction:column;gap:14px}
-.proj-card h3{font-family:var(--f-display);font-size:clamp(22px,2.2vw,26px);line-height:1.2;margin:0}
-.proj-specs{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding-bottom:14px;border-bottom:1.5px dotted var(--dot)}
+.proj-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.proj-play span{width:28px;height:28px;border-radius:50%;background:rgba(26,51,0,.85);color:var(--hl);display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding-left:2px;border:1.5px solid var(--paper)}
+.proj-card{padding:18px 20px;display:flex;flex-direction:column;gap:12px;height:100%;box-sizing:border-box}
+.proj-card h3{font-family:var(--f-display);font-size:clamp(20px,1.9vw,23px);line-height:1.2;margin:0}
+.proj-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding-bottom:12px;border-bottom:1.5px dotted var(--dot);margin:0}
 .proj-specs .full{grid-column:1/-1}
-.proj-specs dt{font:500 .8125rem/1.35 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
-.proj-specs dd{margin:3px 0 0;font-weight:600;font-size:1rem;color:var(--ink)}
-.proj-val{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--hl);font-weight:700}
-.proj-ph{margin:0;padding:12px 14px;border-radius:var(--r-box);background:#f1f1f1;font:400 .875rem/1.55 var(--f-mono);color:var(--ink-2);border:1px dashed var(--dot)}
-.proj-cta{margin-top:4px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.proj-cta .btn{width:100%}
-.proj-cta .small{text-align:center;margin:0}
+.proj-specs dt{font:500 .75rem/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.proj-specs dd{margin:2px 0 0;font-weight:600;font-size:.9375rem;color:var(--ink)}
+.proj-val{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--hl);font-weight:700}
+.proj-ph{margin:0;padding:10px 12px;border-radius:var(--r-box);background:#f1f1f1;font:400 .8125rem/1.5 var(--f-mono);color:var(--ink-2);border:1px dashed var(--dot)}
+.proj-cta{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.proj-cta .btn{width:100%;min-height:48px;padding:0 16px;font-size:.95rem}
+.proj-cta .small{text-align:center;margin:0;font-size:.875rem}
 .proj-lb{position:fixed;inset:0;z-index:120;background:rgba(13,26,0,.95);display:flex;align-items:center;justify-content:center;padding:64px 16px 56px}
 .proj-lb[hidden]{display:none}
-.proj-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.proj-lb-media{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.proj-lb-media img,.proj-lb-media video{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .proj-lb-cap{position:absolute;left:16px;right:16px;bottom:16px;margin:0;text-align:center;color:var(--paper);font:600 1rem/1.4 var(--f-body)}
 .proj-lb-x{position:absolute;top:14px;right:14px}
 
@@ -647,17 +652,17 @@ h1.hero-h .w{display:inline-block}
     <div class="proj-tabs" id="projTabs" role="group" aria-label="Chọn căn nhà"></div>
 
     <div class="proj-grid reveal">
-      <div>
+      <div class="proj-media">
         <div class="proj-stage" id="projStage">
-          <img id="projImg" src="./assets/projects/ta.jpg" alt="Phòng khách" decoding="async">
-          <button type="button" class="proj-arrow proj-prev" id="projPrev" aria-label="Ảnh trước">←</button>
-          <button type="button" class="proj-arrow proj-next" id="projNext" aria-label="Ảnh sau">→</button>
-          <button type="button" class="proj-zoom" id="projZoom" aria-label="Xem ảnh lớn">
+          <div id="projMediaSlot"></div>
+          <button type="button" class="proj-arrow proj-prev" id="projPrev" aria-label="Mục trước">←</button>
+          <button type="button" class="proj-arrow proj-next" id="projNext" aria-label="Mục sau">→</button>
+          <button type="button" class="proj-zoom" id="projZoom" aria-label="Xem lớn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
           </button>
-          <span class="proj-capbar" id="projCap">01 / 05 · Phòng khách</span>
+          <span class="proj-capbar" id="projCap">01 / 06 · Video: Một vòng căn nhà</span>
         </div>
-        <div class="proj-thumbs" id="projThumbs" role="group" aria-label="Chọn ảnh"></div>
+        <div class="proj-thumbs" id="projThumbs" role="group" aria-label="Chọn video hoặc ảnh"></div>
       </div>
 
       <aside class="card proj-card" aria-live="polite">
@@ -673,12 +678,12 @@ h1.hero-h .w{display:inline-block}
   </div>
 </section>
 
-<div class="proj-lb" id="projLb" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn" hidden>
-  <img id="projLbImg" src="" alt="">
+<div class="proj-lb" id="projLb" role="dialog" aria-modal="true" aria-label="Xem ảnh hoặc video lớn" hidden>
+  <div class="proj-lb-media" id="projLbMedia"></div>
   <p class="proj-lb-cap" id="projLbCap"></p>
   <button type="button" class="proj-arrow proj-lb-x" id="projLbClose" aria-label="Đóng">✕</button>
-  <button type="button" class="proj-arrow proj-prev" id="projLbPrev" aria-label="Ảnh trước">←</button>
-  <button type="button" class="proj-arrow proj-next" id="projLbNext" aria-label="Ảnh sau">→</button>
+  <button type="button" class="proj-arrow proj-prev" id="projLbPrev" aria-label="Mục trước">←</button>
+  <button type="button" class="proj-arrow proj-next" id="projLbNext" aria-label="Mục sau">→</button>
 </div>
 
 <!-- ================= HOW ================= -->
@@ -1597,7 +1602,8 @@ h1.hero-h .w{display:inline-block}
       {
         tab: "Trần Quang Khải", where: "Đà Lạt", title: "Villa Trần Quang Khải",
         specs: [["Diện tích", "440 m²", false], ["Giá trị công trình", "Trên 25 tỷ", true], ["Vị trí", "Đà Lạt", false, true]],
-        photos: [
+        items: [
+          { src: "./assets/projects/vid-tqk.mp4", poster: "./assets/projects/poster-tqk.jpg", cap: "Một vòng căn nhà", video: true },
           { src: "./assets/projects/ta.jpg", cap: "Phòng khách" },
           { src: "./assets/projects/tb.jpg", cap: "Phòng sinh hoạt có lò sưởi" },
           { src: "./assets/projects/tc.jpg", cap: "Phòng ăn" },
@@ -1608,7 +1614,8 @@ h1.hero-h .w{display:inline-block}
       {
         tab: "Verosa Park", where: "TP.HCM", title: "Nhà phố Verosa Park",
         specs: [["Diện tích", "256 m²", false], ["Giá trị công trình", "Trên 25 tỷ", true], ["Vị trí", "Quận 9, TP. HCM", false, true]],
-        photos: [
+        items: [
+          { src: "./assets/projects/vid-vp.mp4", poster: "./assets/projects/poster-vp.jpg", cap: "Một vòng căn nhà", video: true },
           { src: "./assets/projects/vs1.jpg", cap: "Phòng khách, cầu thang và đảo bếp" },
           { src: "./assets/projects/vs2.jpg", cap: "Phòng khách nhìn từ trên" },
           { src: "./assets/projects/vs3.jpg", cap: "Bếp" },
@@ -1619,7 +1626,8 @@ h1.hero-h .w{display:inline-block}
       {
         tab: "Garden Plaza 2", where: "TP.HCM", title: "Căn hộ Garden Plaza 2",
         specs: [["Diện tích", "150 m²", false], ["Giá trị công trình", "Trên 8 tỷ", true], ["Vị trí", "Phú Mỹ Hưng, TP. HCM", false, true]],
-        photos: [
+        items: [
+          { src: "./assets/projects/vid-gp.mp4", poster: "./assets/projects/poster-gp.jpg", cap: "Một vòng căn hộ", video: true },
           { src: "./assets/projects/gp27.jpg", cap: "Phòng khách nhìn ra ban công" },
           { src: "./assets/projects/gp13.jpg", cap: "Phòng ăn và bếp" },
           { src: "./assets/projects/gp09.jpg", cap: "Ban công nhìn ra hàng cây" },
@@ -1629,41 +1637,52 @@ h1.hero-h .w{display:inline-block}
       }
     ];
     var pIdx = 0, sIdx = 0, x0 = null, moved = false;
-    var tabsEl = $('#projTabs'), imgEl = $('#projImg'), capEl = $('#projCap'),
+    var tabsEl = $('#projTabs'), slotEl = $('#projMediaSlot'), capEl = $('#projCap'),
         thumbsEl = $('#projThumbs'), titleEl = $('#projTitle'), specsEl = $('#projSpecs'),
-        stageEl = $('#projStage'), lbEl = $('#projLb'), lbImg = $('#projLbImg'),
+        stageEl = $('#projStage'), lbEl = $('#projLb'), lbMedia = $('#projLbMedia'),
         lbCap = $('#projLbCap'), lbClose = $('#projLbClose');
     if (!tabsEl) return;
 
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function escH(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+    function mediaTag(item, title, isLightbox) {
+      if (item.video) {
+        var auto = RM.matches ? '' : ' autoplay';
+        var ctrl = (isLightbox || RM.matches) ? ' controls' : '';
+        return '<video src="' + item.src + '" poster="' + item.poster + '"' + auto + ctrl + ' muted loop playsinline aria-label="Video: ' + escH(title + ' — ' + item.cap) + '"></video>';
+      }
+      return '<img src="' + item.src + '" alt="' + escH(title + ' — ' + item.cap) + '" decoding="async">';
+    }
     function renderProj() {
-      var p = PROJS[pIdx], ph = p.photos[sIdx];
-      tabsEl.innerHTML = PROJS.map(function (item, idx) {
+      var p = PROJS[pIdx], item = p.items[sIdx];
+      tabsEl.innerHTML = PROJS.map(function (proj, idx) {
         var on = idx === pIdx;
         return '<button type="button" class="proj-tab" data-p="' + idx + '" aria-pressed="' + on + '">' +
-          (on ? '✓ ' : '') + item.tab + ' <small>· ' + item.where + '</small></button>';
+          (on ? '✓ ' : '') + proj.tab + ' <small>· ' + proj.where + '</small></button>';
       }).join('');
-      imgEl.src = ph.src;
-      imgEl.alt = p.title + ' — ' + ph.cap;
-      var capTxt = pad2(sIdx + 1) + ' / ' + pad2(p.photos.length) + ' · ' + ph.cap;
+      slotEl.innerHTML = mediaTag(item, p.title, false);
+      var capTxt = pad2(sIdx + 1) + ' / ' + pad2(p.items.length) + ' · ' + (item.video ? 'Video: ' : '') + item.cap;
       capEl.textContent = capTxt;
       titleEl.textContent = p.title;
       specsEl.innerHTML = p.specs.map(function (r) {
         return '<div' + (r[3] ? ' class="full"' : '') + '><dt>' + r[0] + '</dt><dd>' +
           (r[2] ? '<span class="proj-val">' + r[1] + '</span>' : r[1]) + '</dd></div>';
       }).join('');
-      thumbsEl.innerHTML = p.photos.map(function (item, idx) {
-        return '<button type="button" class="proj-thumb" data-s="' + idx + '" aria-label="' + item.cap + '" aria-current="' + (idx === sIdx) + '">' +
-          '<img src="' + item.src + '" alt="" loading="lazy"></button>';
+      thumbsEl.innerHTML = p.items.map(function (it, idx) {
+        var thumbSrc = it.video ? it.poster : it.src;
+        var label = (it.video ? 'Video: ' : '') + it.cap;
+        return '<button type="button" class="proj-thumb" data-s="' + idx + '" aria-label="' + escH(label) + '" aria-current="' + (idx === sIdx) + '">' +
+          '<img src="' + thumbSrc + '" alt="" loading="lazy">' +
+          (it.video ? '<span class="proj-play" aria-hidden="true"><span>▶</span></span>' : '') +
+          '</button>';
       }).join('');
       if (!lbEl.hidden) {
-        lbImg.src = ph.src;
-        lbImg.alt = imgEl.alt;
+        lbMedia.innerHTML = mediaTag(item, p.title, true);
         lbCap.textContent = p.title + ' · ' + capTxt;
       }
     }
     function step(d) {
-      var len = PROJS[pIdx].photos.length;
+      var len = PROJS[pIdx].items.length;
       sIdx = (sIdx + d + len) % len;
       renderProj();
     }
@@ -1672,7 +1691,10 @@ h1.hero-h .w{display:inline-block}
       renderProj();
       lbClose.focus();
     }
-    function closeLb() { lbEl.hidden = true; }
+    function closeLb() {
+      lbEl.hidden = true;
+      lbMedia.innerHTML = '';
+    }
 
     tabsEl.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-p]');
@@ -1690,7 +1712,7 @@ h1.hero-h .w{display:inline-block}
     $('#projPrev').addEventListener('click', function () { step(-1); });
     $('#projNext').addEventListener('click', function () { step(1); });
     $('#projZoom').addEventListener('click', openLb);
-    imgEl.addEventListener('click', function () { if (!moved) openLb(); moved = false; });
+    slotEl.addEventListener('click', function () { if (!moved) openLb(); moved = false; });
     stageEl.addEventListener('pointerdown', function (e) { x0 = e.clientX; moved = false; });
     stageEl.addEventListener('pointerup', function (e) {
       if (x0 === null) return;
@@ -1700,7 +1722,7 @@ h1.hero-h .w{display:inline-block}
     lbClose.addEventListener('click', closeLb);
     $('#projLbPrev').addEventListener('click', function () { step(-1); });
     $('#projLbNext').addEventListener('click', function () { step(1); });
-    lbEl.addEventListener('click', function (e) { if (e.target === lbEl) closeLb(); });
+    lbEl.addEventListener('click', function (e) { if (e.target === lbEl || e.target === lbMedia) closeLb(); });
     document.addEventListener('keydown', function (e) {
       if (lbEl.hidden) return;
       if (e.key === 'Escape') closeLb();
