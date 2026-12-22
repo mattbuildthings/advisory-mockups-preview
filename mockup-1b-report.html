@@ -154,8 +154,13 @@ button{font:inherit;color:inherit}
 
 .iso-stage{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--paper);border:1.5px dashed var(--dot);border-radius:var(--r-box);padding:12px 10px 12px;overflow:hidden}
 .iso-svg{width:100%;max-width:560px;height:auto;display:block;overflow:visible}
-.iso-floor{cursor:pointer;transition:transform 420ms var(--ease-out-expo),opacity 220ms ease}
-.iso-floor.dimmed{opacity:.55}
+.iso-floor{cursor:pointer;transition:transform 320ms var(--ease-out-expo),opacity 220ms ease}
+.iso-floor.is-below{opacity:.32}
+.iso-floor.is-above{opacity:.16}
+.iso-floor.is-active{opacity:1}
+.iso-floor.is-above .iso-room-lbl,.iso-floor.is-below .iso-room-lbl{display:none}
+.iso-floor:hover{opacity:.78}
+.iso-floor.is-active:hover{opacity:1}
 .iso-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:8px;font-size:.84rem;color:var(--ink-2)}
 .iso-legend span{display:inline-flex;align-items:center;gap:6px}
 .iso-sw{display:inline-block;width:18px;height:13px;border:1.5px solid var(--ink);border-radius:3px}
@@ -342,14 +347,13 @@ details.assump-all[open] summary::after{content:"−"}
   <section class="rep-sec" id="s2" aria-labelledby="s2h">
     <p class="eyebrow"><span class="fol">02</span><span class="t">Số phòng</span></p>
     <h2 id="s2h">Cấu trúc tầng và số phòng: <span id="s2Title">—</span></h2>
-    <p class="rep-lead">Mỗi tầng trừ phần cầu thang bộ, thang máy và hành lang trước khi chia phòng khép kín (có WC riêng). Bấm từng tầng hoặc bấm <b>Tách từng tầng</b> để xem chi tiết.</p>
+    <p class="rep-lead">Mỗi tầng trừ phần cầu thang bộ, thang máy và hành lang trước khi chia phòng khép kín (có WC riêng). Bấm từng tầng để xem rõ mặt bằng tầng đó.</p>
 
     <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để xem sơ đồ tầng"></div>
 
     <div class="axon-shell">
       <div class="axon-bar">
         <span style="font:600 .9375rem var(--f-text);color:var(--ink)" id="axonCaption">—</span>
-        <button type="button" class="btn ghost sm" id="explodeBtn" aria-pressed="false">Tách từng tầng</button>
       </div>
       <div class="axon-grid">
         <div class="fl-list" id="flList" role="group" aria-label="Chọn tầng để xem chi tiết"></div>
@@ -529,8 +533,7 @@ details.assump-all[open] summary::after{content:"−"}
     road: roadKey,
     opt: 'rebuild-low',
     tiles: [],
-    activeFloor: null,
-    exploded: false
+    activeFloor: null
   };
 
   function curScen() { return D.scenarios[st.plot + '|' + st.road] || D.scenarios[D.sample.key]; }
@@ -615,8 +618,6 @@ details.assump-all[open] summary::after{content:"−"}
     // 1. Caption & left floor buttons
     $('#s2Title').textContent = optTitle(o);
     $('#axonCaption').textContent = optTitle(o) + ' · ' + sc.plot.label + (o.id === 'convert' ? ' (giữ khung cũ)' : '');
-    $('#explodeBtn').setAttribute('aria-pressed', String(st.exploded));
-    $('#explodeBtn').textContent = st.exploded ? 'Ghép lại' : 'Tách từng tầng';
 
     $('#flList').innerHTML = levelsTopDown.map(function (lv) {
       var active = lv.key === st.activeFloor;
@@ -627,15 +628,15 @@ details.assump-all[open] summary::after{content:"−"}
         '</button>';
     }).join('');
 
-    // 2. Isometric SVG (tight framing so building fills the majority of the stage)
+    // 2. Isometric SVG (always expanded; inactive floors fade back cleanly so selected floor plan is crystal clear)
     var svg = $('#isoSvg');
     var levelsBottomUp = levelsTopDown.slice().reverse();
     var nLevels = levelsBottomUp.length;
-    var stepH = nLevels >= 6 ? 28 : 34;
-    var explodeGap = st.exploded ? (nLevels >= 6 ? 22 : 28) : 0;
+    var actIdx = Math.max(0, levelsBottomUp.findIndex(function (lv) { return lv.key === st.activeFloor; }));
+    var stepH = nLevels >= 6 ? 26 : 32;
+    var explodeGap = nLevels >= 6 ? 28 : 34;
     var ux = 122, uy = 66, vx = -156, vy = 84;
     var ox = 204;
-    // Compute exact vertical bounds so there is no wasted top/bottom whitespace
     var topPad = 30;
     var stackRise = (nLevels - 1) * (stepH + explodeGap);
     var baseY = topPad + stackRise + 18;
@@ -658,7 +659,7 @@ details.assump-all[open] summary::after{content:"−"}
     // Ground shadow pad
     svg.appendChild(svgEl('polygon', {
       points: polyStr([pt(baseY + stepH, -0.04, -0.04, 6), pt(baseY + stepH, 1.04, -0.04, 6), pt(baseY + stepH, 1.04, 1.04, 6), pt(baseY + stepH, -0.04, 1.04, 6)]),
-      fill: '#e6dccb', opacity: '.55'
+      fill: '#e6dccb', opacity: actIdx === 0 ? '.55' : '.2'
     }));
 
     var isConvert = o.id === 'convert';
@@ -672,14 +673,20 @@ details.assump-all[open] summary::after{content:"−"}
       }
     });
 
-    levelsBottomUp.forEach(function (lv, idx) {
-      var isAct = lv.key === st.activeFloor;
-      var lift = isAct ? -10 : 0;
-      var oy = baseY - idx * (stepH + explodeGap) + lift;
-      var g = svgEl('g', { class: 'iso-floor' + (isAct ? '' : ' dimmed'), 'data-fl': lv.key, tabindex: '0', role: 'button', 'aria-label': lv.name });
+    // Separate layer for right-side callout tags so tags always stay crisp and clickable even when a floor above is ghosted
+    var tagLayer = svgEl('g', { class: 'iso-tags' });
 
-      var strokeCol = isAct ? '#cb5521' : '#241b15';
-      var strokeW = isAct ? '2.1' : '1.4';
+    levelsBottomUp.forEach(function (lv, idx) {
+      var isAct = idx === actIdx;
+      var isAbove = idx > actIdx;
+      var isBelow = idx < actIdx;
+      var extraLift = isAbove ? -12 : 0; // open extra clearance above selected floor
+      var oy = baseY - idx * (stepH + explodeGap) + extraLift;
+      var cls = 'iso-floor ' + (isAct ? 'is-active' : (isAbove ? 'is-above' : 'is-below'));
+      var g = svgEl('g', { class: cls, 'data-fl': lv.key, tabindex: '0', role: 'button', 'aria-label': lv.name });
+
+      var strokeCol = isAct ? '#cb5521' : '#786d63';
+      var strokeW = isAct ? '2.2' : '1.2';
       var dash = isConvert ? '5 3' : '';
 
       if (lv.type === 'tum') {
@@ -687,9 +694,9 @@ details.assump-all[open] summary::after{content:"−"}
         var top = [pt(oy, u0, v0), pt(oy, u1, v0), pt(oy, u1, v1), pt(oy, u0, v1)];
         var left = [pt(oy, u0, v1), pt(oy, u1, v1), pt(oy, u1, v1, th), pt(oy, u0, v1, th)];
         var right = [pt(oy, u1, v0), pt(oy, u1, v1), pt(oy, u1, v1, th), pt(oy, u1, v0, th)];
-        g.appendChild(svgEl('polygon', { points: polyStr(left), fill: '#f2e8d9', stroke: strokeCol, 'stroke-width': strokeW }));
-        g.appendChild(svgEl('polygon', { points: polyStr(right), fill: '#e6dac7', stroke: strokeCol, 'stroke-width': strokeW }));
-        g.appendChild(svgEl('polygon', { points: polyStr(top), fill: isAct ? '#fdf3b8' : '#fcfaf5', stroke: strokeCol, 'stroke-width': strokeW }));
+        g.appendChild(svgEl('polygon', { points: polyStr(left), fill: isAbove ? 'none' : '#e6e0d6', stroke: strokeCol, 'stroke-width': strokeW }));
+        g.appendChild(svgEl('polygon', { points: polyStr(right), fill: isAbove ? 'none' : '#dbd3c8', stroke: strokeCol, 'stroke-width': strokeW }));
+        g.appendChild(svgEl('polygon', { points: polyStr(top), fill: isAct ? '#fdf3b8' : (isAbove ? 'none' : '#f0ece5'), stroke: strokeCol, 'stroke-width': strokeW }));
       } else {
         var h = stepH;
         var vStart = lv.setback ? 0.24 : 0;
@@ -699,17 +706,25 @@ details.assump-all[open] summary::after{content:"−"}
         var polyAttrs = { stroke: strokeCol, 'stroke-width': strokeW };
         if (dash) polyAttrs['stroke-dasharray'] = dash;
 
-        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(leftP), fill: lv.type === 'ground' ? '#e8dfd0' : '#f4ece0' }, polyAttrs)));
-        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(rightP), fill: '#e6dccb' }, polyAttrs)));
-        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(topP), fill: isAct ? '#fffdf6' : '#fcfaf5' }, polyAttrs)));
+        var leftFill = isAct ? (lv.type === 'ground' ? '#e8dfd0' : '#f4ece0') : (isAbove ? 'none' : '#e8e4de');
+        var rightFill = isAct ? '#e6dccb' : (isAbove ? 'none' : '#dfdad3');
+        var topFill = isAct ? '#fffdf6' : (isAbove ? 'none' : '#f2efea');
+        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(leftP), fill: leftFill }, polyAttrs)));
+        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(rightP), fill: rightFill }, polyAttrs)));
+        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(topP), fill: topFill }, polyAttrs)));
 
         if (lv.type === 'rental') {
           // Stair/elevator core strip on rear-left
           var cU0 = 0.04, cU1 = 0.25, cV0 = vStart + 0.04, cV1 = 0.96;
           var coreP = [pt(oy, cU0, cV0), pt(oy, cU1, cV0), pt(oy, cU1, cV1), pt(oy, cU0, cV1)];
-          g.appendChild(svgEl('polygon', { points: polyStr(coreP), fill: 'url(#patCore)', stroke: '#241b15', 'stroke-width': '1.05' }));
+          g.appendChild(svgEl('polygon', {
+            points: polyStr(coreP),
+            fill: isAct ? 'url(#patCore)' : 'none',
+            stroke: isAct ? '#241b15' : '#786d63',
+            'stroke-width': isAct ? '1.1' : '.9'
+          }));
 
-          // Interior room cells: clean uniform room tint labeled P1, P2, P3...
+          // Interior room cells: crisp highlight on active floor, faint wireframe on inactive floors
           var rU0 = 0.29, rU1 = 0.96;
           var spanV = 0.92 - vStart;
           var startNo = roomNumByFloor[lv.key] || 1;
@@ -719,57 +734,77 @@ details.assump-all[open] summary::after{content:"−"}
             var cellP = [pt(oy, rU0, rv0), pt(oy, rU1, rv0), pt(oy, rU1, rv1), pt(oy, rU0, rv1)];
             g.appendChild(svgEl('polygon', {
               points: polyStr(cellP),
-              fill: isAct ? '#fdf3b8' : '#f5efe4',
-              stroke: '#241b15',
-              'stroke-width': isAct ? '1.35' : '1'
+              fill: isAct ? '#fdf3b8' : (isAbove ? 'none' : '#e8e4de'),
+              stroke: isAct ? '#241b15' : '#786d63',
+              'stroke-width': isAct ? '1.45' : '.85'
             }));
-            var midPt = pt(oy, (rU0 + rU1) / 2, (rv0 + rv1) / 2);
-            var lbl = svgEl('text', {
-              x: midPt[0], y: midPt[1] + 4,
-              'text-anchor': 'middle',
-              'font-family': 'Be Vietnam Pro, sans-serif',
-              'font-size': '12',
-              'font-weight': '700',
-              fill: '#241b15'
-            });
-            lbl.textContent = 'P' + (startNo + c);
-            g.appendChild(lbl);
+            if (isAct) {
+              var midPt = pt(oy, (rU0 + rU1) / 2, (rv0 + rv1) / 2);
+              var lbl = svgEl('text', {
+                x: midPt[0], y: midPt[1] + 4,
+                'text-anchor': 'middle',
+                'font-family': 'Be Vietnam Pro, sans-serif',
+                'font-size': '13',
+                'font-weight': '800',
+                fill: '#241b15',
+                class: 'iso-room-lbl'
+              });
+              lbl.textContent = 'P' + (startNo + c);
+              g.appendChild(lbl);
+            }
           }
 
           // Front window strip on left facade
           var fWin = [pt(oy, 0.2, 1, 7), pt(oy, 0.8, 1, 7), pt(oy, 0.8, 1, h - 7), pt(oy, 0.2, 1, h - 7)];
-          g.appendChild(svgEl('polygon', { points: polyStr(fWin), fill: '#fdf3b8', stroke: '#241b15', 'stroke-width': '1' }));
+          g.appendChild(svgEl('polygon', {
+            points: polyStr(fWin),
+            fill: isAct ? '#fdf3b8' : 'none',
+            stroke: isAct ? '#241b15' : '#786d63',
+            'stroke-width': isAct ? '1.1' : '.8'
+          }));
         } else {
           // Ground floor gate
           var gate = [pt(oy, 0.2, 1, 6), pt(oy, 0.8, 1, 6), pt(oy, 0.8, 1, h), pt(oy, 0.2, 1, h)];
-          g.appendChild(svgEl('polygon', { points: polyStr(gate), fill: '#cb5521', 'fill-opacity': '.28', stroke: '#241b15', 'stroke-width': '1.15' }));
+          g.appendChild(svgEl('polygon', {
+            points: polyStr(gate),
+            fill: isAct ? '#cb5521' : '#d6d0c7',
+            'fill-opacity': isAct ? '.28' : '.5',
+            stroke: isAct ? '#241b15' : '#786d63',
+            'stroke-width': isAct ? '1.2' : '.9'
+          }));
         }
       }
 
-      // Right-side callout line + label pill
+      svg.appendChild(g);
+
+      // Right-side callout line + label pill (rendered on top layer so all floor names stay readable)
       var anchor = pt(oy, 1, lv.type === 'tum' ? 0.18 : 0.08, lv.type === 'tum' ? 9 : 15);
       var lx = 348;
-      g.appendChild(svgEl('line', {
+      var tg = svgEl('g', { 'data-fl': lv.key, style: 'cursor:pointer' });
+      tg.appendChild(svgEl('line', {
         x1: anchor[0] + 6, y1: anchor[1], x2: lx - 6, y2: anchor[1],
-        stroke: isAct ? '#cb5521' : '#584c42',
-        'stroke-width': isAct ? '1.9' : '1.1',
-        'stroke-dasharray': isAct ? '' : '3 3'
+        stroke: isAct ? '#cb5521' : '#8c8176',
+        'stroke-width': isAct ? '2' : '1.1',
+        'stroke-dasharray': isAct ? '' : '3 3',
+        opacity: isAct ? '1' : '.65'
       }));
       if (isAct) {
-        g.appendChild(svgEl('rect', { x: lx, y: anchor[1] - 13, width: 82, height: 26, rx: 6, fill: '#cb5521' }));
+        tg.appendChild(svgEl('rect', { x: lx, y: anchor[1] - 13, width: 82, height: 26, rx: 6, fill: '#cb5521' }));
       }
       var tagT = svgEl('text', {
         x: lx + (isAct ? 10 : 4), y: anchor[1] + 4,
         'font-family': 'Roboto Mono, monospace',
         'font-size': '12.5',
         'font-weight': isAct ? '700' : '500',
-        fill: isAct ? '#fcfaf5' : '#584c42'
+        fill: isAct ? '#fcfaf5' : '#584c42',
+        opacity: isAct ? '1' : '.7'
       });
       tagT.textContent = lv.shortTag;
-      g.appendChild(tagT);
-
-      svg.appendChild(g);
+      tg.appendChild(tagT);
+      tagLayer.appendChild(tg);
     });
+
+    svg.appendChild(tagLayer);
 
     // 3. Active floor detail strip (clean architectural description, no nightly/monthly clutter)
     var actLv = levelsTopDown.find(function (lv) { return lv.key === st.activeFloor; }) || levelsTopDown[0];
@@ -980,10 +1015,6 @@ details.assump-all[open] summary::after{content:"−"}
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var flEl = e.target.closest('[data-fl]');
     if (flEl) { e.preventDefault(); st.activeFloor = flEl.getAttribute('data-fl'); renderAxon(); }
-  });
-  $('#explodeBtn').addEventListener('click', function () {
-    st.exploded = !st.exploded;
-    renderAxon();
   });
 
   // Demo plot/road selectors
