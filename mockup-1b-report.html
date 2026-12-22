@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
   Full Personalized Report Mockup · Espresso Sketchbook (M1b) · 2026-12-22
-  Mirrors D:/Dev/advisory-website/src/app/bao-cao/[id]/page.tsx (Sections 01-05).
+  Mirrors D:/Dev/advisory-website/src/app/bao-cao/[id]/page.tsx (Sections 01-05)
+  with unified interactive state across all sections + isometric floor explorer in Section 02.
   All money, room, line-item and assumption numbers come from window.SAMPLE_DATA (buildReport()).
-  Illustrative mockup: nothing is sent or stored.
 -->
 <html lang="vi">
 <head>
@@ -117,33 +117,60 @@ button{font:inherit;color:inherit}
 .lk.lk-needs-check{background:var(--hl-soft);border-color:var(--line-ink)}
 .lk.lk-unlikely{background:var(--blush)}
 
-/* Section 01: Options */
+/* Shared build-option pill bar (synced across 01, 02, 03, 04) */
+.opt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.opt-tab{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);font:600 .9375rem var(--f-text);cursor:pointer;transition:background-color var(--dur-fast),box-shadow var(--dur-fast)}
+.opt-tab:hover{background:var(--hl-soft)}
+.opt-tab[aria-pressed=true]{background:var(--hl);box-shadow:0 2px 0 var(--ink);font-weight:700}
+
+/* Section 01: Interactive Option Cards */
 .opt-cards{display:grid;gap:14px}
 @media (min-width:860px){.opt-cards{grid-template-columns:repeat(3,1fr)}}
-.opt-card{padding:18px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:#fffdf9;display:flex;flex-direction:column;gap:8px}
+.opt-card{padding:18px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:#fffdf9;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;transition:background-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-press)}
+.opt-card:hover{background:var(--hl-soft)}
 .opt-card.muted{border-style:dashed;border-color:var(--dot)}
-.opt-card h3{font-size:1.1875rem}
+.opt-card[aria-pressed=true]{background:var(--hl-soft);border-style:solid;border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.opt-card .oc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.opt-card .oc-sel{font:600 .75rem var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--hl)}
+.opt-card h3{font-size:1.15rem}
 .opt-card .oc-cost{font:700 1.25rem var(--f-display);color:var(--ink)}
 .opt-card .oc-meta{font:500 .8125rem var(--f-mono);color:var(--ink-2)}
 .opt-card .oc-reasons{margin:4px 0 0;font-size:.9375rem;color:var(--ink-2);line-height:1.55}
 
-/* Section 02: Rooms & footprint */
-.s2-grid{display:grid;gap:20px;align-items:start}
-@media (min-width:860px){.s2-grid{grid-template-columns:1.1fr 1fr}}
-.spec-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.spec-list li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.96875rem}
-.spec-list span{color:var(--ink-2)}
-.spec-list b{color:var(--ink);text-align:right}
-.mini-stack{display:grid;gap:6px;padding:12px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:#fffdf9}
-.ms-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;border:1px solid var(--line);font-size:.9rem}
-.ms-row.rent{background:var(--hl-soft);border-color:var(--ink);font-weight:600}
-.ms-row.dash{border-style:dashed;border-color:var(--dot);color:var(--ink-2);font-family:var(--f-mono);font-size:.8125rem}
+/* Section 02: Interactive Axonometric Floor Explorer */
+.axon-shell{padding:20px;background:#fffdf9;border:1.5px solid var(--ink);border-radius:var(--r-panel)}
+.axon-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.axon-grid{display:grid;gap:22px;align-items:center}
+@media (min-width:840px){.axon-grid{grid-template-columns:minmax(260px,5fr) minmax(0,7fr);gap:28px}}
+.fl-list{display:grid;gap:8px}
+.fl-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r-box);background:var(--paper);cursor:pointer;text-align:left;transition:background-color var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast)}
+.fl-btn:hover{border-color:var(--ink);background:var(--hl-soft)}
+.fl-btn[aria-pressed=true]{background:var(--hl-soft);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+.fl-btn .fl-name{font:700 1rem var(--f-display);color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.fl-btn .fl-arr{display:none;color:var(--ink);font-size:.75rem}
+.fl-btn[aria-pressed=true] .fl-arr{display:inline}
+.fl-btn .fl-cnt{font:500 .875rem var(--f-mono);color:var(--ink-2)}
+.fl-btn[aria-pressed=true] .fl-cnt{color:var(--ink);font-weight:600}
+
+.iso-stage{position:relative;display:flex;flex-direction:column;align-items:center;background:linear-gradient(125deg,transparent 24%,rgba(255,233,92,.22) 24% 38%,transparent 38% 58%,rgba(255,233,92,.16) 58% 66%,transparent 66%),var(--paper);border:1.5px dashed var(--dot);border-radius:var(--r-box);padding:14px 10px 12px;overflow:hidden}
+.iso-svg{width:100%;max-width:470px;height:auto;display:block;overflow:visible}
+.iso-floor{cursor:pointer;transition:transform 420ms var(--ease-out-expo),opacity 220ms ease}
+.iso-floor.dimmed{opacity:.55}
+.iso-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:8px;font-size:.84rem;color:var(--ink-2)}
+.iso-legend span{display:inline-flex;align-items:center;gap:6px}
+.iso-sw{display:inline-block;width:18px;height:13px;border:1.5px solid var(--ink);border-radius:3px}
+.iso-sw.m{background:var(--mint)}
+.iso-sw.n{background:var(--blush);background-image:repeating-linear-gradient(45deg,rgba(36,27,21,.28) 0 1.5px,transparent 1.5px 5px)}
+.iso-sw.c{background:var(--paper);background-image:repeating-linear-gradient(135deg,rgba(36,27,21,.22) 0 1.5px,transparent 1.5px 5px)}
+
+.fl-detail{margin-top:16px;padding:14px 16px;border-radius:var(--r-box);background:var(--hl-soft);border-left:3.5px solid var(--terracotta);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;align-items:center}
+.fl-detail p{margin:0;font-size:.9375rem;color:var(--ink)}
+.spec-strip{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.spec-chip{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.spec-chip span{display:block;font:500 .75rem var(--f-mono);color:var(--ink-2)}
+.spec-chip b{display:block;font-size:.9375rem;color:var(--ink);margin-top:2px}
 
 /* Section 03: Cost ledger + 8 hidden costs checklist */
-.cost-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.cost-tab{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);font:600 .9375rem var(--f-text);cursor:pointer}
-.cost-tab:hover{background:var(--hl-soft)}
-.cost-tab[aria-pressed=true]{background:var(--hl);box-shadow:0 2px 0 var(--ink);font-weight:700}
 .ledger-box{padding:20px;background:#fffdf9;border:1.5px solid var(--ink);border-radius:var(--r-box)}
 .ledger-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;padding-bottom:12px;margin-bottom:12px;border-bottom:1.5px dashed var(--dot)}
 .ledger-head h3{font-size:1.25rem}
@@ -167,15 +194,7 @@ button{font:inherit;color:inherit}
 .hc-item b{display:block;font-weight:600;line-height:1.35}
 .hc-item span{display:block;font-size:.84rem;color:var(--ink-2)}
 
-/* Section 04: Broadsheet Revenue Explorer (same clean system as M1b) */
-.mix-opt-bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);flex:1 1 320px;max-width:540px}
-.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 8px);background:var(--hl);border:1.5px solid var(--ink);border-radius:6px;
-  transform:translateX(calc(var(--i,0) * (100% + 8px)));transition:transform var(--dur-base) var(--ease-out-expo)}
-.seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 10px;background:none;border:0;border-radius:6px;font:500 .9375rem/1.3 var(--f-text);cursor:pointer}
-.seg button[aria-checked=true]{font-weight:700}
-.seg .ck{flex:none;width:16px;height:16px;display:none}
-.seg button[aria-checked=true] .ck{display:block}
+/* Section 04: Broadsheet Revenue Explorer */
 .plate-grid{display:grid;gap:20px;align-items:start}
 @media (min-width:920px){.plate-grid{grid-template-columns:minmax(320px,4.8fr) minmax(0,7.2fr);gap:22px}}
 .plan-col,.tbl-col{background:#fffdf9;border:1.5px solid var(--line);border-radius:var(--r-box);padding:16px}
@@ -267,9 +286,9 @@ details.assump-all[open] summary::after{content:"−"}
 </header>
 
 <main class="wrap">
-  <!-- Mockup switcher so Matt & Mẹ can preview different houses live -->
-  <div class="demo-bar no-print" role="region" aria-label="Đổi nhà ví dụ để xem thử">
-    <span><b>Chế độ xem thử:</b> Đổi thông số nhà để xem báo cáo tự tính lại</span>
+  <!-- Interactive mockup switcher to test different houses live -->
+  <div class="demo-bar no-print" role="region" aria-label="Đổi thông số nhà ví dụ">
+    <span><b>Chế độ xem thử:</b> Đổi thông số nhà để xem toàn bộ báo cáo tự tính lại</span>
     <div class="demo-controls">
       <label>Đất <select id="demoPlot">
         <option value="5x20">5 × 20 m</option>
@@ -286,20 +305,20 @@ details.assump-all[open] summary::after{content:"−"}
     </div>
   </div>
 
-  <!-- REPORT HEADER & SUMMARY FRAME -->
+  <!-- REPORT HEADER & SUMMARY FRAME (live-synced with active option & mix) -->
   <section class="card rep-head" aria-labelledby="repTitle">
     <i class="tape tl" aria-hidden="true"></i><i class="tape tr" aria-hidden="true"></i>
-    <p class="rep-badge">BÁO CÁO CÁ NHÂN HOÁ · MỞ NGAY SAU 9 CÂU HỎI</p>
+    <p class="rep-badge">BÁO CÁO CÁ NHÂN HOÁ · ĐỒNG BỘ TOÀN TRANG</p>
     <h1 id="repTitle">Báo cáo cho căn nhà <mark id="hPlot">5 × 20 m</mark></h1>
     <div class="rep-meta" id="repMeta"></div>
     <div class="stat-grid">
       <div class="stat">
-        <div class="st-l">Số phòng có thể xây</div>
+        <div class="st-l">Số phòng đang chọn</div>
         <div class="st-v num" id="stRooms">—</div>
         <p class="st-s" id="stRoomsSub">—</p>
       </div>
       <div class="stat">
-        <div class="st-l">Chi phí xây mới (ví dụ)</div>
+        <div class="st-l">Chi phí tham khảo (ví dụ)</div>
         <div class="st-v num" id="stCost">—</div>
         <p class="st-s" id="stCostSub">—</p>
       </div>
@@ -316,18 +335,36 @@ details.assump-all[open] summary::after{content:"−"}
   <section class="rep-sec" id="s1" aria-labelledby="s1h">
     <p class="eyebrow"><span class="fol">01</span><span class="t">Hướng đi</span></p>
     <h2 id="s1h">Xây để có thu nhập cho thuê: làm theo cách nào?</h2>
-    <p class="rep-lead">Báo cáo so sánh các cách làm phổ biến với cỡ đất và bề rộng đường anh/chị đã chọn. Số tầng thực tế luôn đối chiếu lại theo quy hoạch của phường tại đúng thửa đất.</p>
-    <div class="opt-cards" id="optCards"></div>
+    <p class="rep-lead">Bấm chọn bất kỳ hướng nào bên dưới — toàn bộ sơ đồ tầng, bảng chi phí và bảng thu nhập sẽ tự cập nhật theo hướng anh/chị đang xem.</p>
+    <div class="opt-cards" id="optCards" role="group" aria-label="Chọn hướng xây hoặc cải tạo"></div>
   </section>
 
-  <!-- 02 · SỐ PHÒNG -->
+  <!-- 02 · SỐ PHÒNG (INTERACTIVE AXONOMETRIC EXPLORER) -->
   <section class="rep-sec" id="s2" aria-labelledby="s2h">
     <p class="eyebrow"><span class="fol">02</span><span class="t">Số phòng</span></p>
-    <h2 id="s2h">Xây được khoảng <span id="s2Rooms">—</span></h2>
-    <p class="rep-lead">Mỗi tầng cần trừ phần cầu thang bộ, thang máy và hành lang trước khi chia phòng khép kín (gồm nhà vệ sinh riêng). Tầng trệt để lối vào và chỗ để xe nên không tính phòng.</p>
-    <div class="s2-grid">
-      <ul class="spec-list" id="s2Specs"></ul>
-      <div class="mini-stack" id="s2Stack"></div>
+    <h2 id="s2h">Cấu trúc tầng và số phòng: <span id="s2Title">—</span></h2>
+    <p class="rep-lead">Mỗi tầng trừ phần cầu thang bộ, thang máy và hành lang trước khi chia phòng khép kín (có WC riêng). Bấm từng tầng hoặc bấm <b>Tách từng tầng</b> để xem chi tiết.</p>
+
+    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để xem sơ đồ tầng"></div>
+
+    <div class="axon-shell">
+      <div class="axon-bar">
+        <span style="font:600 .9375rem var(--f-text);color:var(--ink)" id="axonCaption">—</span>
+        <button type="button" class="btn ghost sm" id="explodeBtn" aria-pressed="false">Tách từng tầng</button>
+      </div>
+      <div class="axon-grid">
+        <div class="fl-list" id="flList" role="group" aria-label="Chọn tầng để xem chi tiết"></div>
+        <div class="iso-stage">
+          <svg id="isoSvg" class="iso-svg" viewBox="0 0 470 370" role="img" aria-label="Hình vẽ cắt lớp từng tầng căn nhà"></svg>
+          <div class="iso-legend" aria-hidden="true">
+            <span><i class="iso-sw m"></i>Phòng theo tháng (T)</span>
+            <span><i class="iso-sw n"></i>Phòng theo đêm (Đ)</span>
+            <span><i class="iso-sw c"></i>Thang bộ / thang máy</span>
+          </div>
+        </div>
+      </div>
+      <div class="fl-detail" id="flDetail" aria-live="polite"></div>
+      <div class="spec-strip" id="s2Specs"></div>
     </div>
   </section>
 
@@ -335,8 +372,8 @@ details.assump-all[open] summary::after{content:"−"}
   <section class="rep-sec" id="s3" aria-labelledby="s3h">
     <p class="eyebrow"><span class="fol">03</span><span class="t">Chi phí</span></p>
     <h2 id="s3h">Chi phí tham khảo cho từng cách</h2>
-    <p class="rep-lead">Tổng chi phí dưới đây đã tách riêng từng hạng mục chính — kể cả thang máy, PCCC, nội thất và dự phòng — để anh/chị có khung đối chiếu khi đọc báo giá của nhà thầu.</p>
-    <div class="cost-tabs" id="costTabs" role="group" aria-label="Chọn cách làm để xem bảng chi phí"></div>
+    <p class="rep-lead">Tổng chi phí đã tách riêng từng hạng mục chính — kể cả thang máy, PCCC, nội thất và dự phòng — để anh/chị có khung đối chiếu khi đọc báo giá nhà thầu.</p>
+    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để xem bảng chi phí"></div>
     <div class="ledger-box">
       <div class="ledger-head">
         <div>
@@ -372,11 +409,9 @@ details.assump-all[open] summary::after{content:"−"}
   <section class="rep-sec" id="s4" aria-labelledby="s4h">
     <p class="eyebrow"><span class="fol">04</span><span class="t">Thu nhập tham khảo</span></p>
     <h2 id="s4h">Theo tháng hay theo đêm: thử chia phòng</h2>
-    <p class="rep-lead" id="s4Lead">Giá thuê tham khảo theo khu vực Phú Nhuận. Chạm từng phòng, kéo thanh trượt hoặc bấm hàng trong bảng để so sánh.</p>
+    <p class="rep-lead" id="s4Lead">Chạm từng phòng, kéo thanh trượt hoặc bấm hàng trong bảng để so sánh. Hình vẽ ở mục 02 cũng cập nhật theo.</p>
 
-    <div class="mix-opt-bar">
-      <div class="seg" id="seg" role="radiogroup" aria-label="Chọn cách làm"></div>
-    </div>
+    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để tính thu nhập"></div>
 
     <div class="plate-grid">
       <div class="plan-col">
@@ -413,23 +448,15 @@ details.assump-all[open] summary::after{content:"−"}
       </div>
     </div>
 
-    <p class="tax-notice" id="taxNotice">
-      <b>Lưu ý về thuế cho thuê:</b> Nếu tổng doanh thu cho thuê vượt ngưỡng chịu thuế hiện hành trong năm, anh/chị nên hỏi tư vấn thuế về cách kê khai và mức nộp. Các con số thu nhập tham khảo trên chưa trừ thuế, và không phải cam kết về tiền thuê hay thu nhập.
-    </p>
+    <p class="tax-notice" id="taxNotice"></p>
   </section>
 
   <!-- 05 · TRƯỚC KHI GẶP KIẾN TRÚC SƯ -->
   <section class="rep-sec" id="s5" aria-labelledby="s5h">
     <p class="eyebrow"><span class="fol">05</span><span class="t">Trước khi gặp kiến trúc sư</span></p>
     <h2 id="s5h">5 câu cần trả lời trước</h2>
-    <p class="rep-lead">Những câu hỏi thực tế nhất cần làm rõ trước khi đặt cọc thiết kế hoặc ký hợp đồng thi công:</p>
-    <ol class="q-list">
-      <li><b>Phường cho xây mấy tầng, cao bao nhiêu ở đúng con đường nhà mình?</b><span>Báo cáo tính theo bề rộng đường anh/chị chọn. Lộ giới trên giấy tờ có thể khác đường thực tế.</span></li>
-      <li><b>Nhà cho thuê nhiều phòng cần những gì về PCCC (phòng cháy chữa cháy), và xe chữa cháy có vào tới không?</b><span>PCCC có thể làm thay đổi số phòng và chi phí.</span></li>
-      <li><b>Kết cấu và móng nhà hiện tại có chịu được thêm tầng, thêm phòng không?</b><span>Quyết định cải tạo hay xây mới phụ thuộc vào câu này.</span></li>
-      <li><b>Khu nhà mình có khách thuê ngắn hạn không, và ai sẽ lo đón khách, dọn phòng?</b><span>Theo đêm chỉ thu cao hơn khi kín phòng, mà lại tốn công và chi phí hơn nhiều.</span></li>
-      <li><b>Sổ hồng có khớp với phần nhà đang có trên thực tế không?</b><span>Sổ không khớp có thể chặn giấy phép xây dựng.</span></li>
-    </ol>
+    <p class="rep-lead">Chọn lọc theo câu trả lời của anh/chị — những việc nên làm rõ trước khi đặt cọc thiết kế hoặc ký hợp đồng thi công:</p>
+    <ol class="q-list" id="qList"></ol>
     <p style="margin-top:12px;font-size:.9375rem;color:var(--ink-2)">Trong cuộc gọi 20 phút, chúng tôi xem các câu này cùng anh/chị.</p>
   </section>
 
@@ -474,21 +501,47 @@ details.assump-all[open] summary::after{content:"−"}
   var ICON_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>';
 
-  // Parse query params (?plot=5x20&road=6-16&rent=mix&name=...)
+  // Parse query params from the 9-question check
   var params = new URLSearchParams(location.search);
   var validPlots = ['5x20', '5x16', '4x16', '4x15'];
   var validRoads = ['6-16', '3.5-6', '16-25', 'under3.5'];
   var plotKey = validPlots.indexOf(params.get('plot')) !== -1 ? params.get('plot') : '5x20';
   var roadParam = params.get('road') === 'unsure' ? '3.5-6' : params.get('road');
   var roadKey = validRoads.indexOf(roadParam) !== -1 ? roadParam : '6-16';
-  var ownerName = (params.get('name') || '').trim();
-  var ownerArea = (params.get('area') || D.sample.area).trim();
-  var rentPref = params.get('rent') || 'both';
+  var ans = {
+    name: (params.get('name') || '').trim(),
+    area: (params.get('area') || D.sample.area).trim(),
+    who: params.get('who') || 'owner',
+    use: params.get('use') || 'live',
+    when: params.get('when') || '3-6m',
+    rent: params.get('rent') || 'both'
+  };
 
-  var st = { plot: plotKey, road: roadKey, costOpt: 'rebuild-low', mixOpt: 'rebuild-low', tiles: [] };
+  var useLabels = { live: 'Gia đình đang ở', 'rent-whole': 'Đang cho thuê nguyên căn', 'rent-rooms': 'Đang cho thuê từng phòng', empty: 'Đang để trống' };
+  var rentLead = {
+    long: 'Với cách anh/chị chọn (toàn bộ cho thuê theo tháng)',
+    short: 'Với cách anh/chị chọn (toàn bộ cho thuê theo đêm)',
+    both: 'Với cách anh/chị chọn (kết hợp theo tháng và theo đêm)',
+    unsure: 'Nếu chia khoảng một nửa theo tháng, một nửa theo đêm'
+  };
+
+  // Unified state for the entire report
+  var st = {
+    plot: plotKey,
+    road: roadKey,
+    opt: 'rebuild-low',
+    tiles: [],
+    activeFloor: null,
+    exploded: false
+  };
 
   function curScen() { return D.scenarios[st.plot + '|' + st.road] || D.scenarios[D.sample.key]; }
-  function optOf(sc, id) { for (var i = 0; i < sc.options.length; i++) if (sc.options[i].id === id) return sc.options[i]; return sc.options[0]; }
+  function curOpt() {
+    var sc = curScen();
+    for (var i = 0; i < sc.options.length; i++) if (sc.options[i].id === st.opt) return sc.options[i];
+    st.opt = sc.options[0].id;
+    return sc.options[0];
+  }
   function optTitle(o) {
     return o.id === 'convert' ? 'Cải tạo, giữ khung · ' + o.rooms + ' phòng' : 'Xây mới ' + o.floors + ' tầng + tum · ' + o.rooms + ' phòng';
   }
@@ -501,103 +554,252 @@ details.assump-all[open] summary::after{content:"−"}
     st.tiles = [];
     for (var i = 0; i < rooms; i++) st.tiles.push(i < cl);
   }
-
-  function renderAll() {
-    var sc = curScen();
-    var primary = optOf(sc, 'rebuild-low');
-    if (!optOf(sc, st.costOpt)) st.costOpt = primary.id;
-    if (!optOf(sc, st.mixOpt)) st.mixOpt = primary.id;
-    var mixO = optOf(sc, st.mixOpt);
-
-    // default night split based on rent preference
-    var initN = Math.min(mixO.rooms, D.sample.defaultNightRooms);
-    if (rentPref === 'long') initN = 0;
-    else if (rentPref === 'short') initN = mixO.rooms;
-    else if (st.tiles.length !== mixO.rooms) initN = Math.round(mixO.rooms * 0.55);
-    setNights(initN, mixO.rooms);
-
-    // Header
-    $('#hPlot').textContent = sc.plot.label + ' · ' + ownerArea;
-    $('#repMeta').innerHTML =
-      (ownerName ? '<span class="meta-pill">Chủ nhà: <b>' + esc(ownerName) + '</b></span>' : '') +
-      '<span class="meta-pill">Khu vực: <b>' + esc(ownerArea) + '</b></span>' +
-      '<span class="meta-pill">Đất: <b>' + esc(sc.plot.label) + '</b></span>' +
-      '<span class="meta-pill">Đường trước nhà: <b>' + esc(sc.roadLabel) + '</b></span>';
-
-    $('#stRooms').textContent = sc.roomsRangeLabel;
-    $('#stRoomsSub').textContent = primary.floors + ' tầng + tum · mỗi phòng ~' + primary.roomM2 + ' m²';
-    $('#stCost').textContent = primary.costLabel;
-    $('#stCostSub').textContent = 'Xây mới ' + primary.floors + ' tầng + tum · ' + primary.likelihoodLabel;
-
-    var kho = $('#khoBanner');
-    if (sc.road === 'under3.5') {
-      kho.hidden = false;
-      kho.innerHTML = '<b>Lưu ý hẻm dưới 3,5 m:</b> Theo Quyết định 101/2024/QĐ-UBND của TP.HCM, nhà xây mới từ 2 tầng có phòng cho thuê cần đường cho xe chữa cháy rộng tối thiểu 3,5 m và cao thoáng 4,5 m. Báo cáo xếp xây mới vào nhóm <b>Khó</b>; anh/chị nên hỏi phường trước khi quyết định.';
-    } else {
-      kho.hidden = true;
-    }
-
-    // Section 01: Options
-    $('#optCards').innerHTML = sc.options.map(function (o) {
-      return '<article class="opt-card' + (o.id === 'rebuild-high' ? ' muted' : '') + '">' +
-        '<div>' + lkChip(o) + '</div>' +
-        '<h3>' + esc(optTitle(o)) + '</h3>' +
-        '<div class="oc-cost num">' + esc(o.costLabel) + '</div>' +
-        '<div class="oc-meta">Diện tích sàn ~' + o.gfaM2 + ' m² · Dự phòng ' + Math.round(o.contingencyRate * 100) + '%</div>' +
-        '<p class="oc-reasons">' + o.reasonsVi.map(esc).join(' ') + '</p>' +
-        '</article>';
-    }).join('');
-
-    // Section 02: Rooms
-    $('#s2Rooms').textContent = sc.roomsRangeLabel;
-    $('#s2Specs').innerHTML =
-      '<li><span>Kích thước đất</span><b>' + esc(sc.plot.label) + ' (' + (sc.plot.w * sc.plot.l) + ' m²)</b></li>' +
-      '<li><span>Diện tích xây dựng mỗi tầng (sau mật độ/lùi sau)</span><b>~' + sc.footprintM2 + ' m²</b></li>' +
-      '<li><span>Cầu thang bộ, thang máy, hành lang</span><b>~' + esc(A.coreM2Narrow) + '–' + esc(A.coreM2Wide) + ' m²/tầng</b></li>' +
-      '<li><span>Số phòng mỗi tầng cho thuê</span><b>' + sc.roomsPerFloor + ' phòng</b></li>' +
-      '<li><span>Diện tích mỗi phòng (gồm WC riêng)</span><b>~' + primary.roomM2 + ' m²</b></li>';
-
-    var s2Html = '';
-    if (primary.hasTum) s2Html += '<div class="ms-row dash"><span>Tum · mái che cầu thang</span><span>0 phòng</span></div>';
-    var rows = Math.ceil(primary.rooms / sc.roomsPerFloor);
-    for (var r = 0; r < rows; r++) {
-      var fl = primary.floors - r;
-      var cnt = Math.min(sc.roomsPerFloor, primary.rooms - r * sc.roomsPerFloor);
-      s2Html += '<div class="ms-row rent"><span>Tầng ' + fl + ' · ' + cnt + ' phòng × ~' + primary.roomM2 + ' m²</span><span>' + cnt + ' phòng</span></div>';
-    }
-    s2Html += '<div class="ms-row dash"><span>Tầng trệt · lối vào, để xe</span><span>0 phòng</span></div>';
-    $('#s2Stack').innerHTML = s2Html;
-
-    // Section 03: Cost tabs & ledger
-    renderCostLedger(sc);
-
-    // Section 04: Mix seg & stack
-    renderMixSection(sc);
-
-    // All assumptions table
-    $('#assumpTbl').innerHTML = [
-      ['Khu vực áp dụng giá thuê ví dụ', ownerArea],
-      ['Diện tích phòng trung bình', '~' + primary.roomM2 + ' m² (gồm WC)'],
-      ['Giá thuê theo tháng (ví dụ)', A.longRent + '/phòng/tháng'],
-      ['Tỷ lệ lấp đầy theo tháng', A.longOcc],
-      ['Chi phí vận hành theo tháng', A.longCost + ' doanh thu'],
-      ['Giá thuê theo đêm (ví dụ)', A.nightly + '/đêm'],
-      ['Tỷ lệ lấp đầy theo đêm', A.shortOcc + ' (' + A.daysPerMonth + ' ngày/tháng)'],
-      ['Chi phí vận hành theo đêm', A.shortCost + ' doanh thu'],
-      ['Phần lõi thang bộ + thang máy', A.coreM2Narrow + '–' + A.coreM2Wide + ' m²/tầng'],
-      ['Mức dự phòng chi phí', A.contingencyNew + ' xây mới · ' + A.contingencyRenovation + ' cải tạo'],
-      ['Thuế VAT xây dựng tham khảo', A.vat]
-    ].map(function (r) {
-      return '<tr><td>' + esc(r[0]) + '</td><td><b>' + esc(r[1]) + '</b></td></tr>';
-    }).join('');
+  function defaultNightsFor(rooms) {
+    if (ans.rent === 'long') return 0;
+    if (ans.rent === 'short') return rooms;
+    return Math.min(rooms, Math.round(rooms * 0.55));
   }
 
-  function renderCostLedger(sc) {
-    var tabs = $('#costTabs');
-    tabs.innerHTML = sc.options.map(function (o) {
-      return '<button type="button" class="cost-tab" data-cost-opt="' + o.id + '" aria-pressed="' + (o.id === st.costOpt) + '">' + esc(optTitle(o)) + '</button>';
+  // Build ordered floor descriptors for the active option (top -> bottom for list, bottom -> top for SVG)
+  function buildLevels(sc, o) {
+    var per = sc.roomsPerFloor;
+    var rentFloors = Math.max(1, o.floors - 1); // floors 2..o.floors
+    var levels = [];
+    // Distribute rooms from top rental floor down (if rebuild-high has fewer rooms on top setback floor, put remainder on top!)
+    var fullRows = Math.floor(o.rooms / per);
+    var rem = o.rooms % per;
+    var countsTopDown = [];
+    if (rem > 0) {
+      countsTopDown.push(rem);
+      for (var i = 0; i < fullRows; i++) countsTopDown.push(per);
+    } else {
+      for (var j = 0; j < fullRows; j++) countsTopDown.push(per);
+    }
+    if (o.hasTum) {
+      levels.push({ key: 'tum', name: 'Tum', shortTag: 'tum', type: 'tum', rooms: 0, startIdx: -1, setback: false });
+    }
+    var tileCursor = 0;
+    for (var r = 0; r < countsTopDown.length; r++) {
+      var flNum = o.floors - r;
+      var cnt = countsTopDown[r];
+      var isSetback = (o.id === 'rebuild-high' && r === 0 && cnt < per);
+      levels.push({
+        key: 't' + flNum,
+        name: 'Tầng ' + flNum,
+        shortTag: 'tầng ' + flNum,
+        type: 'rental',
+        rooms: cnt,
+        startIdx: tileCursor,
+        setback: isSetback
+      });
+      tileCursor += cnt;
+    }
+    levels.push({ key: 'tret', name: 'Tầng trệt', shortTag: 'trệt', type: 'ground', rooms: 0, startIdx: -1, setback: false });
+    return levels;
+  }
+
+  // Isometric SVG builder (adapts cleanly to 3, 4, 5, or 6 floors + optional tum)
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function polyStr(pts) { return pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+
+  function renderAxon() {
+    var sc = curScen(), o = curOpt();
+    var levelsTopDown = buildLevels(sc, o);
+    if (!st.activeFloor || !levelsTopDown.some(function (lv) { return lv.key === st.activeFloor; })) {
+      var defFl = levelsTopDown.find(function (lv) { return lv.type === 'rental'; }) || levelsTopDown[0];
+      st.activeFloor = defFl.key;
+    }
+
+    // 1. Caption & left floor buttons
+    $('#s2Title').textContent = optTitle(o);
+    $('#axonCaption').textContent = optTitle(o) + ' · ' + sc.plot.label + (o.id === 'convert' ? ' (giữ khung cũ)' : '');
+    $('#explodeBtn').setAttribute('aria-pressed', String(st.exploded));
+    $('#explodeBtn').textContent = st.exploded ? 'Ghép lại' : 'Tách từng tầng';
+
+    $('#flList').innerHTML = levelsTopDown.map(function (lv) {
+      var active = lv.key === st.activeFloor;
+      var cntTxt = lv.rooms > 0 ? lv.rooms + ' phòng' + (lv.setback ? ' · lùi' : '') : '0 phòng';
+      return '<button type="button" class="fl-btn" data-fl="' + lv.key + '" aria-pressed="' + active + '">' +
+        '<span class="fl-name">' + esc(lv.name) + '<span class="fl-arr" aria-hidden="true">◀</span></span>' +
+        '<span class="fl-cnt">' + esc(cntTxt) + '</span>' +
+        '</button>';
     }).join('');
-    var o = optOf(sc, st.costOpt);
+
+    // 2. Isometric SVG (draw bottom -> top so upper floors stack cleanly in front)
+    var svg = $('#isoSvg');
+    var levelsBottomUp = levelsTopDown.slice().reverse();
+    var nLevels = levelsBottomUp.length;
+    var stepH = nLevels >= 6 ? 26 : 30;
+    var explodeGap = st.exploded ? (nLevels >= 6 ? 20 : 26) : 0;
+    var totalStackH = nLevels * (stepH + explodeGap) + 185;
+    svg.setAttribute('viewBox', '0 0 470 ' + totalStackH);
+    svg.innerHTML = '';
+
+    // Defs for diagonal hatching (night rooms & stair core)
+    var defs = svgEl('defs', {});
+    var patN = svgEl('pattern', { id: 'patNight', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    patN.appendChild(svgEl('rect', { width: 6, height: 6, fill: '#f6d0ff' }));
+    patN.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#241b15', 'stroke-width': 1.4, 'stroke-opacity': '.32' }));
+    defs.appendChild(patN);
+    var patC = svgEl('pattern', { id: 'patCore', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(135)' });
+    patC.appendChild(svgEl('rect', { width: 6, height: 6, fill: '#f5efe4' }));
+    patC.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#241b15', 'stroke-width': 1.2, 'stroke-opacity': '.28' }));
+    defs.appendChild(patC);
+    svg.appendChild(defs);
+
+    var ux = 96, uy = 54, vx = -124, vy = 70;
+    var ox = 232;
+    var baseY = totalStackH - 146;
+    function pt(oy, fu, fv, dz) {
+      return [+(ox + fu * ux + fv * vx).toFixed(1), +(oy + fu * uy + fv * vy + (dz || 0)).toFixed(1)];
+    }
+
+    // Ground shadow pad
+    svg.appendChild(svgEl('polygon', {
+      points: polyStr([pt(baseY + stepH, -0.05, -0.05, 6), pt(baseY + stepH, 1.05, -0.05, 6), pt(baseY + stepH, 1.05, 1.05, 6), pt(baseY + stepH, -0.05, 1.05, 6)]),
+      fill: '#e6dccb', opacity: '.55'
+    }));
+
+    var isConvert = o.id === 'convert';
+
+    levelsBottomUp.forEach(function (lv, idx) {
+      var isAct = lv.key === st.activeFloor;
+      var lift = isAct ? -10 : 0;
+      var oy = baseY - idx * (stepH + explodeGap) + lift;
+      var g = svgEl('g', { class: 'iso-floor' + (isAct ? '' : ' dimmed'), 'data-fl': lv.key, tabindex: '0', role: 'button', 'aria-label': lv.name });
+
+      var strokeCol = isAct ? '#cb5521' : '#241b15';
+      var strokeW = isAct ? '2' : '1.35';
+      var dash = isConvert ? '5 3' : '';
+
+      if (lv.type === 'tum') {
+        var th = 19, u0 = 0.14, u1 = 0.86, v0 = 0.04, v1 = 0.34;
+        var top = [pt(oy, u0, v0), pt(oy, u1, v0), pt(oy, u1, v1), pt(oy, u0, v1)];
+        var left = [pt(oy, u0, v1), pt(oy, u1, v1), pt(oy, u1, v1, th), pt(oy, u0, v1, th)];
+        var right = [pt(oy, u1, v0), pt(oy, u1, v1), pt(oy, u1, v1, th), pt(oy, u1, v0, th)];
+        g.appendChild(svgEl('polygon', { points: polyStr(left), fill: '#f2e8d9', stroke: strokeCol, 'stroke-width': strokeW }));
+        g.appendChild(svgEl('polygon', { points: polyStr(right), fill: '#e6dac7', stroke: strokeCol, 'stroke-width': strokeW }));
+        g.appendChild(svgEl('polygon', { points: polyStr(top), fill: isAct ? '#fdf3b8' : '#fcfaf5', stroke: strokeCol, 'stroke-width': strokeW }));
+      } else {
+        var h = stepH;
+        var vStart = lv.setback ? 0.24 : 0;
+        var topP = [pt(oy, 0, vStart), pt(oy, 1, vStart), pt(oy, 1, 1), pt(oy, 0, 1)];
+        var leftP = [pt(oy, 0, 1), pt(oy, 1, 1), pt(oy, 1, 1, h), pt(oy, 0, 1, h)];
+        var rightP = [pt(oy, 1, vStart), pt(oy, 1, 1), pt(oy, 1, 1, h), pt(oy, 1, vStart, h)];
+        var polyAttrs = { stroke: strokeCol, 'stroke-width': strokeW };
+        if (dash) polyAttrs['stroke-dasharray'] = dash;
+
+        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(leftP), fill: lv.type === 'ground' ? '#e8dfd0' : '#f4ece0' }, polyAttrs)));
+        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(rightP), fill: '#e6dccb' }, polyAttrs)));
+        g.appendChild(svgEl('polygon', Object.assign({ points: polyStr(topP), fill: isAct ? '#fffdf6' : '#fcfaf5' }, polyAttrs)));
+
+        if (lv.type === 'rental') {
+          // Stair/elevator core strip on rear-left
+          var cU0 = 0.04, cU1 = 0.26, cV0 = vStart + 0.04, cV1 = 0.96;
+          var coreP = [pt(oy, cU0, cV0), pt(oy, cU1, cV0), pt(oy, cU1, cV1), pt(oy, cU0, cV1)];
+          g.appendChild(svgEl('polygon', { points: polyStr(coreP), fill: 'url(#patCore)', stroke: '#241b15', 'stroke-width': '1' }));
+
+          // Interior room cells colored by live Tháng (mint) / Đêm (blush hatched) state
+          var rU0 = 0.30, rU1 = 0.96;
+          var spanV = 0.92 - vStart;
+          for (var c = 0; c < lv.rooms; c++) {
+            var rv0 = vStart + 0.04 + (c / lv.rooms) * spanV;
+            var rv1 = vStart + 0.04 + ((c + 1) / lv.rooms) * spanV - 0.025;
+            var tileIdx = lv.startIdx + c;
+            var isNight = !!st.tiles[tileIdx];
+            var cellP = [pt(oy, rU0, rv0), pt(oy, rU1, rv0), pt(oy, rU1, rv1), pt(oy, rU0, rv1)];
+            g.appendChild(svgEl('polygon', {
+              points: polyStr(cellP),
+              fill: isNight ? 'url(#patNight)' : '#d5f5c2',
+              stroke: '#241b15',
+              'stroke-width': isAct ? '1.3' : '.95'
+            }));
+            var midPt = pt(oy, (rU0 + rU1) / 2, (rv0 + rv1) / 2);
+            var lbl = svgEl('text', {
+              x: midPt[0], y: midPt[1] + 4,
+              'text-anchor': 'middle',
+              'font-family': 'Be Vietnam Pro, sans-serif',
+              'font-size': '11',
+              'font-weight': '700',
+              fill: '#241b15'
+            });
+            lbl.textContent = isNight ? 'Đ' : 'T';
+            g.appendChild(lbl);
+          }
+
+          // Front window strip on left facade
+          var fWin = [pt(oy, 0.2, 1, 7), pt(oy, 0.8, 1, 7), pt(oy, 0.8, 1, h - 7), pt(oy, 0.2, 1, h - 7)];
+          g.appendChild(svgEl('polygon', { points: polyStr(fWin), fill: '#fdf3b8', stroke: '#241b15', 'stroke-width': '1' }));
+        } else {
+          // Ground floor gate
+          var gate = [pt(oy, 0.2, 1, 6), pt(oy, 0.8, 1, 6), pt(oy, 0.8, 1, h), pt(oy, 0.2, 1, h)];
+          g.appendChild(svgEl('polygon', { points: polyStr(gate), fill: '#cb5521', 'fill-opacity': '.28', stroke: '#241b15', 'stroke-width': '1.1' }));
+        }
+      }
+
+      // Right-side callout line + label pill
+      var anchor = pt(oy, 1, lv.type === 'tum' ? 0.18 : 0.08, lv.type === 'tum' ? 8 : 13);
+      var lx = 362;
+      g.appendChild(svgEl('line', {
+        x1: anchor[0] + 6, y1: anchor[1], x2: lx - 6, y2: anchor[1],
+        stroke: isAct ? '#cb5521' : '#584c42',
+        'stroke-width': isAct ? '1.8' : '1.1',
+        'stroke-dasharray': isAct ? '' : '3 3'
+      }));
+      if (isAct) {
+        g.appendChild(svgEl('rect', { x: lx, y: anchor[1] - 12, width: 78, height: 24, rx: 6, fill: '#cb5521' }));
+      }
+      var tagT = svgEl('text', {
+        x: lx + (isAct ? 10 : 4), y: anchor[1] + 4,
+        'font-family': 'Roboto Mono, monospace',
+        'font-size': '12',
+        'font-weight': isAct ? '700' : '500',
+        fill: isAct ? '#fcfaf5' : '#584c42'
+      });
+      tagT.textContent = lv.shortTag;
+      g.appendChild(tagT);
+
+      svg.appendChild(g);
+    });
+
+    // 3. Active floor detail strip
+    var actLv = levelsTopDown.find(function (lv) { return lv.key === st.activeFloor; }) || levelsTopDown[0];
+    var detHtml = '';
+    if (actLv.type === 'tum') {
+      detHtml = '<p><b>Tum (mái che cầu thang):</b> Không tính là một tầng, không bố trí phòng cho thuê. Dùng để che giếng thang bộ và thang máy.</p>';
+    } else if (actLv.type === 'ground') {
+      detHtml = '<p><b>Tầng trệt (0 phòng):</b> Dành cho lối vào, khu để xe cho cả nhà và không gian kỹ thuật (bơm, tủ điện, PCCC).</p>';
+    } else {
+      var nCount = 0;
+      for (var t = 0; t < actLv.rooms; t++) if (st.tiles[actLv.startIdx + t]) nCount++;
+      var mCount = actLv.rooms - nCount;
+      detHtml = '<p><b>' + esc(actLv.name) + ' (' + actLv.rooms + ' phòng · ~' + o.roomM2 + ' m²/phòng):</b> Gồm lõi thang bộ + thang máy và ' + actLv.rooms + ' phòng khép kín có WC riêng' +
+        (actLv.setback ? ' (tầng cộng thêm lùi 3,5 m nên ít phòng hơn)' : '') +
+        '. Cách chia hiện tại: <b>' + mCount + ' theo tháng · ' + nCount + ' theo đêm</b>.</p>';
+    }
+    $('#flDetail').innerHTML = detHtml;
+
+    // 4. Compact spec chips
+    $('#s2Specs').innerHTML =
+      '<div class="spec-chip"><span>Kích thước đất</span><b>' + esc(sc.plot.label) + ' (' + (sc.plot.w * sc.plot.l) + ' m²)</b></div>' +
+      '<div class="spec-chip"><span>Mặt sàn mỗi tầng</span><b>~' + sc.footprintM2 + ' m²</b></div>' +
+      '<div class="spec-chip"><span>Lõi thang bộ + thang máy</span><b>~' + esc(A.coreM2Narrow) + '–' + esc(A.coreM2Wide) + ' m²/tầng</b></div>' +
+      '<div class="spec-chip"><span>Tổng số phòng (hướng đang chọn)</span><b>' + o.rooms + ' phòng · ~' + o.roomM2 + ' m²/phòng</b></div>';
+  }
+
+  function renderOptionTabs(sc) {
+    $$('[data-opt-tabs]').forEach(function (box) {
+      box.innerHTML = sc.options.map(function (o) {
+        return '<button type="button" class="opt-tab" data-opt="' + o.id + '" aria-pressed="' + (o.id === st.opt) + '">' + esc(optTitle(o)) + '</button>';
+      }).join('');
+    });
+  }
+
+  function renderCostLedger(sc, o) {
     $('#ledgerTitle').textContent = optTitle(o);
     $('#ledgerMeta').textContent = 'Tổng sàn ~' + o.gfaM2 + ' m² · ' + o.likelihoodLabel;
     $('#ledgerTotal').textContent = o.costLabel;
@@ -607,28 +809,18 @@ details.assump-all[open] summary::after{content:"−"}
     $('#ledgerFoot').textContent = 'Khoảng tổng (' + o.costLabel + ') đã gồm mức dự phòng ví dụ ' + Math.round(o.contingencyRate * 100) + '% cho sai khác thiết kế và vật tư. Đây là số tham khảo, không phải báo giá hay cam kết.';
   }
 
-  function renderMixSection(sc) {
-    var mixOpts = sc.options.filter(function (o) { return o.id === 'rebuild-low' || o.id === 'convert'; });
-    if (mixOpts.length < 2) mixOpts = [sc.options[0]];
-    var seg = $('#seg');
-    seg.style.gridTemplateColumns = 'repeat(' + mixOpts.length + ', 1fr)';
-    var html = mixOpts.length > 1 ? '<i class="thumb" aria-hidden="true"></i>' : '';
-    mixOpts.forEach(function (o) {
-      html += '<button type="button" role="radio" data-mix-opt="' + o.id + '" aria-checked="' + (o.id === st.mixOpt) + '">' + ICON_CHECK.replace('<svg ', '<svg class="ck" ') + '<span>' + esc(optTitle(o)) + '</span></button>';
-    });
-    seg.innerHTML = html;
-    seg.style.setProperty('--i', Math.max(0, mixOpts.findIndex(function (o) { return o.id === st.mixOpt; })));
-
-    var o = optOf(sc, st.mixOpt), per = sc.roomsPerFloor, rows = Math.ceil(o.rooms / per), shtml = '', k = 0;
+  function renderMixSection(sc, o) {
+    var per = sc.roomsPerFloor, rows = Math.ceil(o.rooms / per), shtml = '', k = 0;
     if (o.hasTum) shtml += '<div class="tumrow">Tum · không tính phòng</div>';
-    for (var r = 0; r < rows; r++) {
-      var fl = o.floors - r, n = Math.min(per, o.rooms - r * per);
-      shtml += '<div class="rowp" style="--n:' + n + '"><div class="core"><b>Tầng ' + fl + '</b><span>Thang bộ</span><span>thang máy</span></div>';
-      for (var c = 0; c < n; c++, k++) {
+    // Match exact room counts per floor from buildLevels
+    var rentLevels = buildLevels(sc, o).filter(function (lv) { return lv.type === 'rental'; });
+    rentLevels.forEach(function (lv) {
+      shtml += '<div class="rowp" style="--n:' + lv.rooms + '"><div class="core"><b>' + esc(lv.name) + '</b><span>Thang bộ</span><span>thang máy</span></div>';
+      for (var c = 0; c < lv.rooms; c++, k++) {
         shtml += '<button type="button" class="tile" data-i="' + k + '" aria-pressed="false"><span class="tm">' + ICON_MOON + '<span class="tl">Tháng</span></span><span class="ta">' + esc(o.roomM2) + ' m²</span></button>';
       }
       shtml += '</div>';
-    }
+    });
     shtml += '<div class="ground">Tầng trệt · lối vào, để xe · không tính phòng</div>';
     $('#stack').innerHTML = shtml;
 
@@ -636,12 +828,12 @@ details.assump-all[open] summary::after{content:"−"}
       return '<tr data-n="' + row.nightRooms + '" tabindex="0" aria-selected="false"><td>' + row.monthRooms + ' phòng</td><td>' + row.nightRooms + ' phòng</td><td class="num-col">' + esc(row.netLabel) + '</td><td class="num-col">' + esc(row.grossLabel) + '</td></tr>';
     }).join('');
     $('#tblCap').textContent = 'Ví dụ ' + o.rooms + ' phòng · ' + sc.plot.label + ', ' + (o.id === 'convert' ? 'cải tạo ' + o.floors + ' tầng' : o.floors + ' tầng + tum');
-    $('#assume').textContent = 'Giả định: khu vực ' + ownerArea + ', phòng ~' + o.roomM2 + ' m². Theo tháng ' + A.longRent + '/phòng, ' + A.longOcc + ' có khách, chi phí ' + A.longCost + '. Theo đêm ' + A.nightly + '/đêm, ' + A.shortOcc + ' có khách, chi phí ' + A.shortCost + '.';
-    updateMixState();
+    $('#assume').textContent = 'Giả định: khu vực ' + ans.area + ', phòng ~' + o.roomM2 + ' m². Theo tháng ' + A.longRent + '/phòng, ' + A.longOcc + ' có khách, chi phí ' + A.longCost + '. Theo đêm ' + A.nightly + '/đêm, ' + A.shortOcc + ' có khách, chi phí ' + A.shortCost + '.';
+    $('#taxNotice').innerHTML = '<b>Lưu ý về thuế cho thuê:</b> ' + esc(rentLead[ans.rent] || rentLead.both) + ', nếu tổng doanh thu cho thuê vượt ngưỡng chịu thuế hiện hành trong năm, anh/chị nên hỏi tư vấn thuế về cách kê khai và mức nộp. Các con số thu nhập tham khảo trên chưa trừ thuế, và không phải cam kết về tiền thuê hay thu nhập.';
   }
 
-  function updateMixState() {
-    var sc = curScen(), o = optOf(sc, st.mixOpt), n = nights(), m = o.rooms - n;
+  function updateMixAndSummary() {
+    var sc = curScen(), o = curOpt(), n = nights(), m = o.rooms - n;
     var row = o.mix[Math.max(0, Math.min(o.rooms, n))];
     $$('.tile', $('#stack')).forEach(function (t, i) {
       var night = !!st.tiles[i];
@@ -658,11 +850,109 @@ details.assump-all[open] summary::after{content:"−"}
     $('#minus').disabled = n <= 0; $('#plus').disabled = n >= o.rooms;
     $('#readout').textContent = m + ' tháng · ' + n + ' đêm';
     $('#outLive').textContent = 'Còn lại mỗi tháng khoảng ' + row.netLabel + ', ví dụ';
-    $('#stNet').textContent = row.netLabel;
-    $('#stNetSub').textContent = m + ' theo tháng · ' + n + ' theo đêm (' + o.rooms + ' phòng)';
     $$('tr[data-n]', $('#mixTbody')).forEach(function (tr) {
       tr.setAttribute('aria-selected', String(+tr.getAttribute('data-n') === n));
     });
+
+    // Sync top 3 summary cards with active option & mix
+    $('#stRooms').textContent = o.rooms + ' phòng';
+    $('#stRoomsSub').textContent = (o.id === 'convert' ? 'Cải tạo ' + o.floors + ' tầng' : 'Xây mới ' + o.floors + ' tầng + tum') + ' · ~' + o.roomM2 + ' m²/phòng';
+    $('#stCost').textContent = o.costLabel;
+    $('#stCostSub').textContent = optTitle(o) + ' · ' + o.likelihoodLabel;
+    $('#stNet').textContent = row.netLabel;
+    $('#stNetSub').textContent = m + ' theo tháng · ' + n + ' theo đêm (' + o.rooms + ' phòng)';
+
+    // Keep Section 02 isometric SVG room colors & floor detail synced live
+    renderAxon();
+  }
+
+  // Build personalized Section 05 questions based on initial 9 answers (mirrors calc.ts pickQuestions)
+  function renderQuestions() {
+    var q = [
+      ['Phường cho xây mấy tầng, cao bao nhiêu ở đúng con đường nhà mình?', 'Báo cáo tính theo bề rộng đường anh/chị chọn. Lộ giới trên giấy tờ có thể khác đường thực tế.'],
+      ['Nhà cho thuê nhiều phòng cần những gì về PCCC (phòng cháy chữa cháy), và xe chữa cháy có vào tới không?', 'PCCC có thể làm thay đổi số phòng và chi phí.'],
+      ['Kết cấu và móng nhà hiện tại có chịu được thêm tầng, thêm phòng không?', 'Quyết định cải tạo hay xây mới phụ thuộc vào câu này.']
+    ];
+    if (ans.who === 'family') q.push(['Trong nhà ai quyết định, ai bỏ tiền, và mọi người đã đồng ý chưa?', 'Nhiều dự án dừng giữa chừng vì gia đình chưa thống nhất.']);
+    if (ans.use === 'rent-whole' || ans.use === 'rent-rooms') q.push(['Hợp đồng thuê hiện tại kết thúc khi nào, và gia đình sống thế nào khi không có tiền thuê lúc xây?', 'Thời gian xây thường kéo dài nhiều tháng nên cần chuẩn bị dòng tiền.']);
+    if (ans.when === '3m' || ans.when === '3-6m' || ans.when === '6-12m') q.push(['Tiền cho từng đợt thanh toán sẽ lấy từ đâu, và nếu chi phí phát sinh thêm thì xử lý thế nào?', 'Nhà thầu thu tiền theo đợt; thiếu một đợt là công trình dễ bị dừng.']);
+    if (ans.rent !== 'long') q.push(['Khu nhà mình có khách thuê ngắn hạn không, và ai sẽ lo đón khách, dọn phòng?', 'Theo đêm chỉ thu cao hơn khi kín phòng, mà lại tốn công và chi phí hơn nhiều.']);
+    q.push(['Sổ hồng có khớp với phần nhà đang có trên thực tế không?', 'Sổ không khớp có thể chặn giấy phép xây dựng.']);
+    q.push(['Phòng cỡ này ở phường mình thực sự cho thuê được bao nhiêu?', 'Giá thuê trong báo cáo là mức chung của khu vực; giá ở từng hẻm có thể khác.']);
+    $('#qList').innerHTML = q.slice(0, 5).map(function (item) {
+      return '<li><b>' + esc(item[0]) + '</b><span>' + esc(item[1]) + '</span></li>';
+    }).join('');
+  }
+
+  function renderAll(resetMix) {
+    var sc = curScen(), o = curOpt();
+    if (resetMix || st.tiles.length !== o.rooms) {
+      setNights(defaultNightsFor(o.rooms), o.rooms);
+    }
+
+    // Header & Meta pills
+    $('#hPlot').textContent = sc.plot.label + ' · ' + ans.area;
+    $('#repMeta').innerHTML =
+      (ans.name ? '<span class="meta-pill">Chủ nhà: <b>' + esc(ans.name) + '</b></span>' : '') +
+      '<span class="meta-pill">Khu vực: <b>' + esc(ans.area) + '</b></span>' +
+      '<span class="meta-pill">Đất: <b>' + esc(sc.plot.label) + '</b></span>' +
+      '<span class="meta-pill">Đường: <b>' + esc(sc.roadLabel) + '</b></span>' +
+      (useLabels[ans.use] ? '<span class="meta-pill">Hiện trạng: <b>' + esc(useLabels[ans.use]) + '</b></span>' : '');
+
+    var kho = $('#khoBanner');
+    if (sc.road === 'under3.5') {
+      kho.hidden = false;
+      kho.innerHTML = '<b>Lưu ý hẻm dưới 3,5 m:</b> Theo Quyết định 101/2024/QĐ-UBND của TP.HCM, nhà xây mới từ 2 tầng có phòng cho thuê cần đường cho xe chữa cháy rộng tối thiểu 3,5 m và cao thoáng 4,5 m. Báo cáo xếp xây mới vào nhóm <b>Khó</b>; anh/chị nên hỏi phường trước khi quyết định.';
+    } else {
+      kho.hidden = true;
+    }
+
+    // Section 01 interactive option cards
+    $('#optCards').innerHTML = sc.options.map(function (opt) {
+      var active = opt.id === st.opt;
+      return '<button type="button" class="opt-card' + (opt.id === 'rebuild-high' ? ' muted' : '') + '" data-opt="' + opt.id + '" aria-pressed="' + active + '">' +
+        '<div class="oc-top">' + lkChip(opt) + (active ? '<span class="oc-sel">Đang xem</span>' : '') + '</div>' +
+        '<h3>' + esc(optTitle(opt)) + '</h3>' +
+        '<div class="oc-cost num">' + esc(opt.costLabel) + '</div>' +
+        '<div class="oc-meta">Diện tích sàn ~' + opt.gfaM2 + ' m² · Dự phòng ' + Math.round(opt.contingencyRate * 100) + '%</div>' +
+        '<p class="oc-reasons">' + opt.reasonsVi.map(esc).join(' ') + '</p>' +
+        '</button>';
+    }).join('');
+
+    renderOptionTabs(sc);
+    renderCostLedger(sc, o);
+    renderMixSection(sc, o);
+    renderQuestions();
+    updateMixAndSummary();
+
+    // All assumptions table
+    $('#assumpTbl').innerHTML = [
+      ['Khu vực áp dụng giá thuê ví dụ', ans.area],
+      ['Diện tích phòng trung bình', '~' + o.roomM2 + ' m² (gồm WC)'],
+      ['Giá thuê theo tháng (ví dụ)', A.longRent + '/phòng/tháng'],
+      ['Tỷ lệ lấp đầy theo tháng', A.longOcc],
+      ['Chi phí vận hành theo tháng', A.longCost + ' doanh thu'],
+      ['Giá thuê theo đêm (ví dụ)', A.nightly + '/đêm'],
+      ['Tỷ lệ lấp đầy theo đêm', A.shortOcc + ' (' + A.daysPerMonth + ' ngày/tháng)'],
+      ['Chi phí vận hành theo đêm', A.shortCost + ' doanh thu'],
+      ['Phần lõi thang bộ + thang máy', A.coreM2Narrow + '–' + A.coreM2Wide + ' m²/tầng'],
+      ['Mức dự phòng chi phí', A.contingencyNew + ' xây mới · ' + A.contingencyRenovation + ' cải tạo'],
+      ['Thuế VAT xây dựng tham khảo', A.vat]
+    ].map(function (r) {
+      return '<tr><td>' + esc(r[0]) + '</td><td><b>' + esc(r[1]) + '</b></td></tr>';
+    }).join('');
+  }
+
+  function selectOption(optId) {
+    if (!optId || optId === st.opt) return;
+    var prev = curOpt(), prevN = nights();
+    st.opt = optId;
+    var next = curOpt();
+    // Preserve night/month ratio smoothly when switching build options
+    var scaledN = prev.rooms ? Math.round(prevN * next.rooms / prev.rooms) : defaultNightsFor(next.rooms);
+    setNights(scaledN, next.rooms);
+    st.activeFloor = null;
+    renderAll(false);
   }
 
   // Hidden costs interactive checklist
@@ -675,46 +965,51 @@ details.assump-all[open] summary::after{content:"−"}
     $('#hcCnt').textContent = 'Đã đánh dấu ' + checked + '/' + D.hiddenCostsVi.length + ' khoản';
   });
 
-  // Event listeners
+  // Global delegated option click (works across Section 01 cards + Sections 02, 03, 04 tabs!)
+  document.addEventListener('click', function (e) {
+    var optBtn = e.target.closest('[data-opt]');
+    if (optBtn) { selectOption(optBtn.getAttribute('data-opt')); return; }
+    var flBtn = e.target.closest('[data-fl]');
+    if (flBtn) { st.activeFloor = flBtn.getAttribute('data-fl'); renderAxon(); return; }
+  });
+  $('#isoSvg').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var flEl = e.target.closest('[data-fl]');
+    if (flEl) { e.preventDefault(); st.activeFloor = flEl.getAttribute('data-fl'); renderAxon(); }
+  });
+  $('#explodeBtn').addEventListener('click', function () {
+    st.exploded = !st.exploded;
+    renderAxon();
+  });
+
+  // Demo plot/road selectors
   $('#demoPlot').value = st.plot;
   $('#demoRoad').value = st.road;
-  $('#demoPlot').addEventListener('change', function (e) { st.plot = e.target.value; st.tiles = []; renderAll(); });
-  $('#demoRoad').addEventListener('change', function (e) { st.road = e.target.value; st.tiles = []; renderAll(); });
+  $('#demoPlot').addEventListener('change', function (e) { st.plot = e.target.value; st.activeFloor = null; renderAll(true); });
+  $('#demoRoad').addEventListener('change', function (e) { st.road = e.target.value; st.activeFloor = null; renderAll(true); });
 
-  $('#costTabs').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-cost-opt]'); if (!b) return;
-    st.costOpt = b.getAttribute('data-cost-opt'); renderCostLedger(curScen());
-  });
-  $('#seg').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-mix-opt]'); if (!b) return;
-    var nextId = b.getAttribute('data-mix-opt');
-    if (nextId === st.mixOpt) return;
-    st.mixOpt = nextId;
-    var o = optOf(curScen(), st.mixOpt);
-    setNights(Math.round(o.rooms * 0.55), o.rooms);
-    renderMixSection(curScen());
-  });
+  // Section 04 mix interactions (live-syncs top summary + Section 02 isometric SVG!)
   $('#stack').addEventListener('click', function (e) {
     var t = e.target.closest('.tile'); if (!t) return;
     var i = +t.getAttribute('data-i'); st.tiles[i] = !st.tiles[i];
     t.classList.remove('is-pop'); void t.offsetWidth; t.classList.add('is-pop');
-    updateMixState();
+    updateMixAndSummary();
   });
   $('#togMonth').addEventListener('click', function () {
-    var o = optOf(curScen(), st.mixOpt), m = o.rooms - nights();
-    setNights(m > 0 ? o.rooms : 0, o.rooms); updateMixState();
+    var o = curOpt(), m = o.rooms - nights();
+    setNights(m > 0 ? o.rooms : 0, o.rooms); updateMixAndSummary();
   });
   $('#togNight').addEventListener('click', function () {
-    var o = optOf(curScen(), st.mixOpt);
-    setNights(nights() > 0 ? 0 : o.rooms, o.rooms); updateMixState();
+    var o = curOpt();
+    setNights(nights() > 0 ? 0 : o.rooms, o.rooms); updateMixAndSummary();
   });
   $('#mixTbody').addEventListener('click', function (e) {
     var tr = e.target.closest('tr[data-n]'); if (!tr) return;
-    setNights(+tr.getAttribute('data-n'), optOf(curScen(), st.mixOpt).rooms); updateMixState();
+    setNights(+tr.getAttribute('data-n'), curOpt().rooms); updateMixAndSummary();
   });
-  $('#rng').addEventListener('input', function (e) { setNights(+e.target.value, optOf(curScen(), st.mixOpt).rooms); updateMixState(); });
-  $('#minus').addEventListener('click', function () { setNights(nights() - 1, optOf(curScen(), st.mixOpt).rooms); updateMixState(); });
-  $('#plus').addEventListener('click', function () { setNights(nights() + 1, optOf(curScen(), st.mixOpt).rooms); updateMixState(); });
+  $('#rng').addEventListener('input', function (e) { setNights(+e.target.value, curOpt().rooms); updateMixAndSummary(); });
+  $('#minus').addEventListener('click', function () { setNights(nights() - 1, curOpt().rooms); updateMixAndSummary(); });
+  $('#plus').addEventListener('click', function () { setNights(nights() + 1, curOpt().rooms); updateMixAndSummary(); });
 
   $('#printBtn').addEventListener('click', function () {
     $$('details.assump-all').forEach(function (d) { d.open = true; });
@@ -733,7 +1028,7 @@ details.assump-all[open] summary::after{content:"−"}
     }
   });
 
-  renderAll();
+  renderAll(true);
 })();
 </script>
 <a class="share-back" href="./index.html" aria-label="Quay lại danh sách mẫu">← Các mẫu</a>
