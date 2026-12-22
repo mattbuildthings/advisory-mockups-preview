@@ -152,15 +152,14 @@ button{font:inherit;color:inherit}
 .fl-btn .fl-cnt{font:500 .875rem var(--f-mono);color:var(--ink-2)}
 .fl-btn[aria-pressed=true] .fl-cnt{color:var(--ink);font-weight:600}
 
-.iso-stage{position:relative;display:flex;flex-direction:column;align-items:center;background:linear-gradient(125deg,transparent 24%,rgba(255,233,92,.22) 24% 38%,transparent 38% 58%,rgba(255,233,92,.16) 58% 66%,transparent 66%),var(--paper);border:1.5px dashed var(--dot);border-radius:var(--r-box);padding:14px 10px 12px;overflow:hidden}
-.iso-svg{width:100%;max-width:470px;height:auto;display:block;overflow:visible}
+.iso-stage{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--paper);border:1.5px dashed var(--dot);border-radius:var(--r-box);padding:12px 10px 12px;overflow:hidden}
+.iso-svg{width:100%;max-width:560px;height:auto;display:block;overflow:visible}
 .iso-floor{cursor:pointer;transition:transform 420ms var(--ease-out-expo),opacity 220ms ease}
 .iso-floor.dimmed{opacity:.55}
-.iso-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:8px;font-size:.84rem;color:var(--ink-2)}
+.iso-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-top:8px;font-size:.84rem;color:var(--ink-2)}
 .iso-legend span{display:inline-flex;align-items:center;gap:6px}
 .iso-sw{display:inline-block;width:18px;height:13px;border:1.5px solid var(--ink);border-radius:3px}
-.iso-sw.m{background:var(--mint)}
-.iso-sw.n{background:var(--blush);background-image:repeating-linear-gradient(45deg,rgba(36,27,21,.28) 0 1.5px,transparent 1.5px 5px)}
+.iso-sw.r{background:var(--hl-soft)}
 .iso-sw.c{background:var(--paper);background-image:repeating-linear-gradient(135deg,rgba(36,27,21,.22) 0 1.5px,transparent 1.5px 5px)}
 
 .fl-detail{margin-top:16px;padding:14px 16px;border-radius:var(--r-box);background:var(--hl-soft);border-left:3.5px solid var(--terracotta);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;align-items:center}
@@ -355,10 +354,9 @@ details.assump-all[open] summary::after{content:"−"}
       <div class="axon-grid">
         <div class="fl-list" id="flList" role="group" aria-label="Chọn tầng để xem chi tiết"></div>
         <div class="iso-stage">
-          <svg id="isoSvg" class="iso-svg" viewBox="0 0 470 370" role="img" aria-label="Hình vẽ cắt lớp từng tầng căn nhà"></svg>
+          <svg id="isoSvg" class="iso-svg" viewBox="0 0 470 300" role="img" aria-label="Hình vẽ cắt lớp từng tầng căn nhà"></svg>
           <div class="iso-legend" aria-hidden="true">
-            <span><i class="iso-sw m"></i>Phòng theo tháng (T)</span>
-            <span><i class="iso-sw n"></i>Phòng theo đêm (Đ)</span>
+            <span><i class="iso-sw r"></i>Phòng cho thuê</span>
             <span><i class="iso-sw c"></i>Thang bộ / thang máy</span>
           </div>
         </div>
@@ -409,7 +407,7 @@ details.assump-all[open] summary::after{content:"−"}
   <section class="rep-sec" id="s4" aria-labelledby="s4h">
     <p class="eyebrow"><span class="fol">04</span><span class="t">Thu nhập tham khảo</span></p>
     <h2 id="s4h">Theo tháng hay theo đêm: thử chia phòng</h2>
-    <p class="rep-lead" id="s4Lead">Chạm từng phòng, kéo thanh trượt hoặc bấm hàng trong bảng để so sánh. Hình vẽ ở mục 02 cũng cập nhật theo.</p>
+    <p class="rep-lead" id="s4Lead">Chạm từng phòng, kéo thanh trượt hoặc bấm hàng trong bảng để so sánh thu nhập tham khảo theo từng cách chia phòng.</p>
 
     <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để tính thu nhập"></div>
 
@@ -629,42 +627,50 @@ details.assump-all[open] summary::after{content:"−"}
         '</button>';
     }).join('');
 
-    // 2. Isometric SVG (draw bottom -> top so upper floors stack cleanly in front)
+    // 2. Isometric SVG (tight framing so building fills the majority of the stage)
     var svg = $('#isoSvg');
     var levelsBottomUp = levelsTopDown.slice().reverse();
     var nLevels = levelsBottomUp.length;
-    var stepH = nLevels >= 6 ? 26 : 30;
-    var explodeGap = st.exploded ? (nLevels >= 6 ? 20 : 26) : 0;
-    var totalStackH = nLevels * (stepH + explodeGap) + 185;
-    svg.setAttribute('viewBox', '0 0 470 ' + totalStackH);
+    var stepH = nLevels >= 6 ? 28 : 34;
+    var explodeGap = st.exploded ? (nLevels >= 6 ? 22 : 28) : 0;
+    var ux = 122, uy = 66, vx = -156, vy = 84;
+    var ox = 204;
+    // Compute exact vertical bounds so there is no wasted top/bottom whitespace
+    var topPad = 30;
+    var stackRise = (nLevels - 1) * (stepH + explodeGap);
+    var baseY = topPad + stackRise + 18;
+    var totalH = Math.ceil(baseY + uy + vy + stepH + 18);
+    svg.setAttribute('viewBox', '0 0 440 ' + totalH);
     svg.innerHTML = '';
 
-    // Defs for diagonal hatching (night rooms & stair core)
+    // Defs for diagonal hatching (stair/elevator core)
     var defs = svgEl('defs', {});
-    var patN = svgEl('pattern', { id: 'patNight', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
-    patN.appendChild(svgEl('rect', { width: 6, height: 6, fill: '#f6d0ff' }));
-    patN.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#241b15', 'stroke-width': 1.4, 'stroke-opacity': '.32' }));
-    defs.appendChild(patN);
     var patC = svgEl('pattern', { id: 'patCore', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(135)' });
     patC.appendChild(svgEl('rect', { width: 6, height: 6, fill: '#f5efe4' }));
     patC.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#241b15', 'stroke-width': 1.2, 'stroke-opacity': '.28' }));
     defs.appendChild(patC);
     svg.appendChild(defs);
 
-    var ux = 96, uy = 54, vx = -124, vy = 70;
-    var ox = 232;
-    var baseY = totalStackH - 146;
     function pt(oy, fu, fv, dz) {
       return [+(ox + fu * ux + fv * vx).toFixed(1), +(oy + fu * uy + fv * vy + (dz || 0)).toFixed(1)];
     }
 
     // Ground shadow pad
     svg.appendChild(svgEl('polygon', {
-      points: polyStr([pt(baseY + stepH, -0.05, -0.05, 6), pt(baseY + stepH, 1.05, -0.05, 6), pt(baseY + stepH, 1.05, 1.05, 6), pt(baseY + stepH, -0.05, 1.05, 6)]),
+      points: polyStr([pt(baseY + stepH, -0.04, -0.04, 6), pt(baseY + stepH, 1.04, -0.04, 6), pt(baseY + stepH, 1.04, 1.04, 6), pt(baseY + stepH, -0.04, 1.04, 6)]),
       fill: '#e6dccb', opacity: '.55'
     }));
 
     var isConvert = o.id === 'convert';
+    // Number rooms cleanly from bottom rental floor upward (P1, P2, P3 on Tầng 2, etc.)
+    var roomNumByFloor = {};
+    var runningRoom = 1;
+    levelsBottomUp.forEach(function (lv) {
+      if (lv.type === 'rental') {
+        roomNumByFloor[lv.key] = runningRoom;
+        runningRoom += lv.rooms;
+      }
+    });
 
     levelsBottomUp.forEach(function (lv, idx) {
       var isAct = lv.key === st.activeFloor;
@@ -673,11 +679,11 @@ details.assump-all[open] summary::after{content:"−"}
       var g = svgEl('g', { class: 'iso-floor' + (isAct ? '' : ' dimmed'), 'data-fl': lv.key, tabindex: '0', role: 'button', 'aria-label': lv.name });
 
       var strokeCol = isAct ? '#cb5521' : '#241b15';
-      var strokeW = isAct ? '2' : '1.35';
+      var strokeW = isAct ? '2.1' : '1.4';
       var dash = isConvert ? '5 3' : '';
 
       if (lv.type === 'tum') {
-        var th = 19, u0 = 0.14, u1 = 0.86, v0 = 0.04, v1 = 0.34;
+        var th = 22, u0 = 0.14, u1 = 0.86, v0 = 0.04, v1 = 0.34;
         var top = [pt(oy, u0, v0), pt(oy, u1, v0), pt(oy, u1, v1), pt(oy, u0, v1)];
         var left = [pt(oy, u0, v1), pt(oy, u1, v1), pt(oy, u1, v1, th), pt(oy, u0, v1, th)];
         var right = [pt(oy, u1, v0), pt(oy, u1, v1), pt(oy, u1, v1, th), pt(oy, u1, v0, th)];
@@ -699,35 +705,34 @@ details.assump-all[open] summary::after{content:"−"}
 
         if (lv.type === 'rental') {
           // Stair/elevator core strip on rear-left
-          var cU0 = 0.04, cU1 = 0.26, cV0 = vStart + 0.04, cV1 = 0.96;
+          var cU0 = 0.04, cU1 = 0.25, cV0 = vStart + 0.04, cV1 = 0.96;
           var coreP = [pt(oy, cU0, cV0), pt(oy, cU1, cV0), pt(oy, cU1, cV1), pt(oy, cU0, cV1)];
-          g.appendChild(svgEl('polygon', { points: polyStr(coreP), fill: 'url(#patCore)', stroke: '#241b15', 'stroke-width': '1' }));
+          g.appendChild(svgEl('polygon', { points: polyStr(coreP), fill: 'url(#patCore)', stroke: '#241b15', 'stroke-width': '1.05' }));
 
-          // Interior room cells colored by live Tháng (mint) / Đêm (blush hatched) state
-          var rU0 = 0.30, rU1 = 0.96;
+          // Interior room cells: clean uniform room tint labeled P1, P2, P3...
+          var rU0 = 0.29, rU1 = 0.96;
           var spanV = 0.92 - vStart;
+          var startNo = roomNumByFloor[lv.key] || 1;
           for (var c = 0; c < lv.rooms; c++) {
             var rv0 = vStart + 0.04 + (c / lv.rooms) * spanV;
             var rv1 = vStart + 0.04 + ((c + 1) / lv.rooms) * spanV - 0.025;
-            var tileIdx = lv.startIdx + c;
-            var isNight = !!st.tiles[tileIdx];
             var cellP = [pt(oy, rU0, rv0), pt(oy, rU1, rv0), pt(oy, rU1, rv1), pt(oy, rU0, rv1)];
             g.appendChild(svgEl('polygon', {
               points: polyStr(cellP),
-              fill: isNight ? 'url(#patNight)' : '#d5f5c2',
+              fill: isAct ? '#fdf3b8' : '#f5efe4',
               stroke: '#241b15',
-              'stroke-width': isAct ? '1.3' : '.95'
+              'stroke-width': isAct ? '1.35' : '1'
             }));
             var midPt = pt(oy, (rU0 + rU1) / 2, (rv0 + rv1) / 2);
             var lbl = svgEl('text', {
               x: midPt[0], y: midPt[1] + 4,
               'text-anchor': 'middle',
               'font-family': 'Be Vietnam Pro, sans-serif',
-              'font-size': '11',
+              'font-size': '12',
               'font-weight': '700',
               fill: '#241b15'
             });
-            lbl.textContent = isNight ? 'Đ' : 'T';
+            lbl.textContent = 'P' + (startNo + c);
             g.appendChild(lbl);
           }
 
@@ -737,26 +742,26 @@ details.assump-all[open] summary::after{content:"−"}
         } else {
           // Ground floor gate
           var gate = [pt(oy, 0.2, 1, 6), pt(oy, 0.8, 1, 6), pt(oy, 0.8, 1, h), pt(oy, 0.2, 1, h)];
-          g.appendChild(svgEl('polygon', { points: polyStr(gate), fill: '#cb5521', 'fill-opacity': '.28', stroke: '#241b15', 'stroke-width': '1.1' }));
+          g.appendChild(svgEl('polygon', { points: polyStr(gate), fill: '#cb5521', 'fill-opacity': '.28', stroke: '#241b15', 'stroke-width': '1.15' }));
         }
       }
 
       // Right-side callout line + label pill
-      var anchor = pt(oy, 1, lv.type === 'tum' ? 0.18 : 0.08, lv.type === 'tum' ? 8 : 13);
-      var lx = 362;
+      var anchor = pt(oy, 1, lv.type === 'tum' ? 0.18 : 0.08, lv.type === 'tum' ? 9 : 15);
+      var lx = 348;
       g.appendChild(svgEl('line', {
         x1: anchor[0] + 6, y1: anchor[1], x2: lx - 6, y2: anchor[1],
         stroke: isAct ? '#cb5521' : '#584c42',
-        'stroke-width': isAct ? '1.8' : '1.1',
+        'stroke-width': isAct ? '1.9' : '1.1',
         'stroke-dasharray': isAct ? '' : '3 3'
       }));
       if (isAct) {
-        g.appendChild(svgEl('rect', { x: lx, y: anchor[1] - 12, width: 78, height: 24, rx: 6, fill: '#cb5521' }));
+        g.appendChild(svgEl('rect', { x: lx, y: anchor[1] - 13, width: 82, height: 26, rx: 6, fill: '#cb5521' }));
       }
       var tagT = svgEl('text', {
         x: lx + (isAct ? 10 : 4), y: anchor[1] + 4,
         'font-family': 'Roboto Mono, monospace',
-        'font-size': '12',
+        'font-size': '12.5',
         'font-weight': isAct ? '700' : '500',
         fill: isAct ? '#fcfaf5' : '#584c42'
       });
@@ -766,7 +771,7 @@ details.assump-all[open] summary::after{content:"−"}
       svg.appendChild(g);
     });
 
-    // 3. Active floor detail strip
+    // 3. Active floor detail strip (clean architectural description, no nightly/monthly clutter)
     var actLv = levelsTopDown.find(function (lv) { return lv.key === st.activeFloor; }) || levelsTopDown[0];
     var detHtml = '';
     if (actLv.type === 'tum') {
@@ -774,12 +779,11 @@ details.assump-all[open] summary::after{content:"−"}
     } else if (actLv.type === 'ground') {
       detHtml = '<p><b>Tầng trệt (0 phòng):</b> Dành cho lối vào, khu để xe cho cả nhà và không gian kỹ thuật (bơm, tủ điện, PCCC).</p>';
     } else {
-      var nCount = 0;
-      for (var t = 0; t < actLv.rooms; t++) if (st.tiles[actLv.startIdx + t]) nCount++;
-      var mCount = actLv.rooms - nCount;
-      detHtml = '<p><b>' + esc(actLv.name) + ' (' + actLv.rooms + ' phòng · ~' + o.roomM2 + ' m²/phòng):</b> Gồm lõi thang bộ + thang máy và ' + actLv.rooms + ' phòng khép kín có WC riêng' +
-        (actLv.setback ? ' (tầng cộng thêm lùi 3,5 m nên ít phòng hơn)' : '') +
-        '. Cách chia hiện tại: <b>' + mCount + ' theo tháng · ' + nCount + ' theo đêm</b>.</p>';
+      var sNo = roomNumByFloor[actLv.key] || 1;
+      var rLabels = [];
+      for (var t = 0; t < actLv.rooms; t++) rLabels.push('P' + (sNo + t));
+      detHtml = '<p><b>' + esc(actLv.name) + ' (' + actLv.rooms + ' phòng · ~' + o.roomM2 + ' m²/phòng):</b> Gồm lõi thang bộ + thang máy và ' + actLv.rooms + ' phòng khép kín có WC riêng (' + rLabels.join(', ') + ')' +
+        (actLv.setback ? ' — tầng cộng thêm lùi 3,5 m nên ít phòng hơn.' : '.') + '</p>';
     }
     $('#flDetail').innerHTML = detHtml;
 
