@@ -272,7 +272,52 @@ button{font:inherit;color:inherit}
 .assume{margin:12px 0 0;font-size:.875rem;color:var(--ink-2);line-height:1.55}
 .tax-notice{margin:16px 0 0;padding:12px 14px;border-radius:var(--r-box);border:1.5px solid var(--line);background:var(--paper);font-size:.9375rem;color:var(--ink-2)}
 
-/* Section 05: 5 questions + Next Step + All assumptions */
+/* Section 05: ROI (Cash Flow vs Flip) */
+.roi-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;max-width:640px}
+.roi-tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);font:600 .9375rem/1.3 var(--f-text);cursor:pointer;text-align:center}
+.roi-tab:hover{background:var(--hl-soft)}
+.roi-tab[aria-pressed=true]{background:var(--ink);color:var(--hl);font-weight:700}
+.roi-panel[hidden]{display:none}
+.roi-kpis{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:18px}
+@media (min-width:720px){.roi-kpis{grid-template-columns:repeat(3,1fr)}}
+.roi-kpi{padding:14px 16px;border-radius:var(--r-box);border:1.5px solid var(--ink);background:#fffdf9}
+.roi-kpi.hi{background:var(--hl-soft)}
+.roi-kpi .rk-l{font:600 .76rem/1.3 var(--f-mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em}
+.roi-kpi .rk-v{font:800 clamp(1.375rem,2.4vw,1.75rem)/1.2 var(--f-display);color:var(--ink);margin:4px 0 2px}
+.roi-kpi .rk-s{font-size:.84rem;color:var(--ink-2);margin:0}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){
+  .roi-tbl th{font-size:.7rem;padding:0 4px 8px;white-space:normal}
+  .roi-tbl td{font-size:.8125rem;padding:8px 4px}
+}
+.roi-cmp{margin-top:16px;padding:16px 18px;background:#f5efe4;border:1.5px dashed var(--dot);border-radius:var(--r-box)}
+.roi-cmp h4{font-size:1rem;margin:0 0 10px}
+.roi-cmp-grid{display:grid;gap:10px}
+@media (min-width:760px){.roi-cmp-grid{grid-template-columns:repeat(3,1fr)}}
+.roi-cmp-card{padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
+.roi-cmp-card[aria-pressed=true]{border-color:var(--ink);background:var(--hl-soft);box-shadow:0 2px 0 var(--ink)}
+.roi-cmp-card b{display:block;font-size:.9375rem;color:var(--ink)}
+.roi-cmp-card .rc-roi{font:800 1.2rem var(--f-display);color:var(--ink);margin:4px 0 2px}
+.roi-cmp-card span{display:block;font-size:.82rem;color:var(--ink-2)}
+
+.flip-inputs{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 16px;background:#fffdf9;border:1.5px solid var(--ink);border-radius:var(--r-box);margin-bottom:16px}
+.flip-fld{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9375rem;font-weight:600}
+.flip-fld input[type=number]{width:92px;min-height:42px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);font:700 1rem var(--f-display);color:var(--ink);text-align:right}
+.flip-fld select{min-height:42px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);font:600 .9375rem var(--f-text);color:var(--ink);cursor:pointer}
+.flip-chips{display:flex;flex-wrap:wrap;gap:6px}
+.flip-chip{min-height:36px;padding:4px 10px;border:1px solid var(--line-ink);border-radius:99px;background:var(--paper);font:600 .8125rem var(--f-mono);cursor:pointer}
+.flip-chip:hover,.flip-chip[aria-pressed=true]{background:var(--hl);border-color:var(--ink)}
+.flip-cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:820px){.flip-cards{grid-template-columns:repeat(3,1fr)}}
+.flip-card{padding:16px;border-radius:var(--r-box);border:1.5px solid var(--ink);background:#fffdf9;display:flex;flex-direction:column;gap:8px}
+.flip-card.hi{background:var(--hl-soft)}
+.flip-card h4{font-size:1.0625rem}
+.flip-dl{margin:0;display:grid;gap:6px;font-size:.88rem}
+.flip-dl div{display:flex;justify-content:space-between;gap:10px;padding-top:6px;border-top:1px dotted var(--dot)}
+.flip-dl dt{color:var(--ink-2)}
+.flip-dl dd{margin:0;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+
+/* Section 06: 5 questions + Next Step + All assumptions */
 .q-list{margin:16px 0 0;padding-left:22px;display:grid;gap:12px}
 .q-list li{padding-left:4px}
 .q-list b{display:block;font-weight:600;color:var(--ink)}
@@ -533,10 +578,101 @@ details.assump-all[open] summary::after{content:"−"}
     <p class="tax-notice" id="taxNotice"></p>
   </section>
 
-  <!-- 05 · TRƯỚC KHI GẶP KIẾN TRÚC SƯ -->
+  <!-- 05 · HIỆU QUẢ ĐẦU TƯ (ROI 1 · 3 · 5 NĂM) -->
   <section class="rep-sec" id="s5" aria-labelledby="s5h">
-    <p class="eyebrow"><span class="fol">05</span><span class="t">Trước khi gặp kiến trúc sư</span></p>
-    <h2 id="s5h">5 câu cần trả lời trước</h2>
+    <p class="eyebrow"><span class="fol">05</span><span class="t">Hiệu quả đầu tư (ROI)</span></p>
+    <h2 id="s5h">Tỷ suất sinh lời (ROI) hàng năm &amp; tầm nhìn 3–5 năm</h2>
+    <p class="rep-lead">Phân tách rõ hai mục tiêu đầu tư: <b>giữ khai thác dòng tiền</b> và <b>xây / cải tạo để bán (flip)</b> — cập nhật đồng bộ theo phương án đầu tư và cơ cấu phòng anh/chị đang chọn.</p>
+
+    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn phương án để xem ROI"></div>
+
+    <div class="roi-tabs" role="tablist" aria-label="Chọn mục tiêu đầu tư">
+      <button type="button" class="roi-tab" id="roiTabHold" data-roi-mode="hold" aria-pressed="true">Giữ khai thác dòng tiền (1 · 3 · 5 năm)</button>
+      <button type="button" class="roi-tab" id="roiTabFlip" data-roi-mode="flip" aria-pressed="false">Xây / Cải tạo để bán (Flip · 1 · 3 · 5 năm)</button>
+    </div>
+
+    <!-- Tab 1: Hold / Cash Flow -->
+    <div class="roi-panel" id="roiHoldPanel">
+      <div class="roi-kpis">
+        <div class="roi-kpi hi">
+          <div class="rk-l">ROI hàng năm (trên vốn xây dựng)</div>
+          <div class="rk-v num" id="roiAnnual">—</div>
+          <p class="rk-s" id="roiAnnualSub">Lợi nhuận gộp/năm ÷ Tổng mức đầu tư</p>
+        </div>
+        <div class="roi-kpi">
+          <div class="rk-l">Lợi nhuận gộp lũy kế 5 năm</div>
+          <div class="rk-v num" id="roi5Yr">—</div>
+          <p class="rk-s" id="roi5YrSub">Trước thuế GTGT &amp; TNCN</p>
+        </div>
+        <div class="roi-kpi">
+          <div class="rk-l">Thời gian hoàn vốn đầu tư (dự kiến)</div>
+          <div class="rk-v num" id="roiPayback">—</div>
+          <p class="rk-s" id="roiPaybackSub">Tính từ lúc bàn giao khai thác</p>
+        </div>
+      </div>
+
+      <div class="ledger-box">
+        <div class="ledger-head">
+          <div>
+            <h3>Bảng dòng tiền lũy kế &amp; tỷ lệ hoàn vốn (1 · 3 · 5 năm)</h3>
+            <span class="opex-sub" id="roiTblSub">—</span>
+          </div>
+        </div>
+        <div class="tbl-scroll">
+        <table class="ledger-tbl roi-tbl" aria-label="Bảng lợi nhuận gộp lũy kế và hoàn vốn 1, 3, 5 năm">
+          <thead>
+            <tr>
+              <th scope="col">Mốc thời gian</th>
+              <th scope="col" class="r">Lợi nhuận lũy kế</th>
+              <th scope="col" class="r">Hoàn vốn</th>
+              <th scope="col" class="r">Vốn chưa thu hồi</th>
+            </tr>
+          </thead>
+          <tbody id="roiHoldBody"></tbody>
+        </table>
+        </div>
+        <p class="ledger-foot" id="roiHoldFoot"></p>
+      </div>
+
+      <div class="roi-cmp">
+        <h4>So sánh ROI vốn xây dựng giữa các phương án (cùng tỷ lệ phòng tháng/đêm)</h4>
+        <div class="roi-cmp-grid" id="roiCmpGrid"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Renovate / Rebuild to Sell (Flip) -->
+    <div class="roi-panel" id="roiFlipPanel" hidden>
+      <div class="flip-inputs">
+        <div class="flip-fld">
+          <label for="curValInput">Giá trị nhà hiện tại (tỷ):</label>
+          <input type="number" id="curValInput" min="3" max="100" step="0.5" value="15">
+          <div class="flip-chips" id="flipChips">
+            <button type="button" class="flip-chip" data-val="12" aria-pressed="false">12 tỷ</button>
+            <button type="button" class="flip-chip" data-val="15" aria-pressed="true">15 tỷ</button>
+            <button type="button" class="flip-chip" data-val="18" aria-pressed="false">18 tỷ</button>
+            <button type="button" class="flip-chip" data-val="22" aria-pressed="false">22 tỷ</button>
+          </div>
+        </div>
+        <div class="flip-fld">
+          <label for="exitGainSel">Kịch bản giá bán:</label>
+          <select id="exitGainSel">
+            <option value="0.10">+10% trên tổng giá vốn</option>
+            <option value="0.15" selected>+15% trên tổng giá vốn</option>
+            <option value="0.20">+20% trên tổng giá vốn</option>
+            <option value="0.25">+25% trên tổng giá vốn</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flip-cards" id="flipCards"></div>
+      <p class="ledger-foot" id="flipFoot" style="margin-top:14px"></p>
+    </div>
+  </section>
+
+  <!-- 06 · TRƯỚC KHI GẶP KIẾN TRÚC SƯ -->
+  <section class="rep-sec" id="s6" aria-labelledby="s6h">
+    <p class="eyebrow"><span class="fol">06</span><span class="t">Trước khi gặp kiến trúc sư</span></p>
+    <h2 id="s6h">5 câu cần trả lời trước</h2>
     <p class="rep-lead">Chọn lọc theo câu trả lời của anh/chị — những việc nên làm rõ trước khi đặt cọc thiết kế hoặc ký hợp đồng thi công:</p>
     <ol class="q-list" id="qList"></ol>
     <p style="margin-top:12px;font-size:.9375rem;color:var(--ink-2)">Trong cuộc gọi 20 phút, chúng tôi xem các câu này cùng anh/chị.</p>
@@ -596,7 +732,8 @@ details.assump-all[open] summary::after{content:"−"}
     who: params.get('who') || 'owner',
     use: params.get('use') || 'live',
     when: params.get('when') || '3-6m',
-    rent: params.get('rent') || 'both'
+    rent: params.get('rent') || 'both',
+    goal: params.get('goal') || 'income'
   };
 
   var useLabels = { live: 'Gia đình đang ở', 'rent-whole': 'Đang cho thuê nguyên căn', 'rent-rooms': 'Đang cho thuê từng phòng', empty: 'Đang để trống' };
@@ -613,7 +750,10 @@ details.assump-all[open] summary::after{content:"−"}
     road: roadKey,
     opt: 'rebuild-low',
     tiles: [],
-    activeFloor: null
+    activeFloor: null,
+    roiMode: ans.goal === 'sell' ? 'flip' : 'hold',
+    curValTy: 15,
+    exitGain: 0.15
   };
 
   function curScen() { return D.scenarios[st.plot + '|' + st.road] || D.scenarios[D.sample.key]; }
@@ -986,6 +1126,122 @@ details.assump-all[open] summary::after{content:"−"}
 
     // Update itemized monthly operating expenses ledger inside Section 04
     renderOpexLedger(sc, o, m, n, row);
+
+    // Update Section 05 ROI (Annual & 3-5 Year Hold + Flip)
+    renderRoiSection(sc, o, m, n, row);
+  }
+
+  function fmtTy(mil) {
+    if (mil <= 0) return '0 tỷ';
+    if (mil < 1000) return Math.round(mil) + ' triệu';
+    return (mil / 1000).toFixed(1).replace('.', ',') + ' tỷ';
+  }
+  function fmtTyRange(loMil, hiMil) {
+    if (loMil <= 0 && hiMil <= 0) return '0 tỷ';
+    if (hiMil >= 1000) {
+      var a = (loMil / 1000).toFixed(1).replace('.', ',');
+      var b = (hiMil / 1000).toFixed(1).replace('.', ',');
+      return (a === b ? a : a + '–' + b) + ' tỷ';
+    }
+    var x = Math.round(loMil), y = Math.round(hiMil);
+    return (x === y ? String(x) : x + '–' + y) + ' triệu';
+  }
+  function renderRoiSection(sc, o, m, n, row) {
+    // Sync tab buttons & panel visibility
+    $('#roiTabHold').setAttribute('aria-pressed', String(st.roiMode === 'hold'));
+    $('#roiTabFlip').setAttribute('aria-pressed', String(st.roiMode === 'flip'));
+    $('#roiHoldPanel').hidden = st.roiMode !== 'hold';
+    $('#roiFlipPanel').hidden = st.roiMode !== 'flip';
+
+    var capLo = o.costMillion.low, capHi = o.costMillion.high;
+    var yrLo = row.netMonthly.low * 12, yrHi = row.netMonthly.high * 12;
+    var roiLo = (yrLo / capHi) * 100;
+    var roiHi = (yrHi / capLo) * 100;
+    var pbLo = capLo / yrHi;
+    var pbHi = capHi / yrLo;
+
+    $('#roiAnnual').textContent = roiLo.toFixed(1).replace('.', ',') + '–' + roiHi.toFixed(1).replace('.', ',') + '%/năm';
+    $('#roiAnnualSub').textContent = 'Lợi nhuận gộp/năm (' + fmtTyRange(yrLo, yrHi) + ') ÷ Vốn đầu tư (' + o.costLabel + ')';
+    $('#roi5Yr').textContent = fmtTyRange(yrLo * 5, yrHi * 5);
+    $('#roi5YrSub').textContent = '60 tháng khai thác · trước thuế GTGT & TNCN';
+    $('#roiPayback').textContent = pbLo.toFixed(1).replace('.', ',') + '–' + pbHi.toFixed(1).replace('.', ',') + ' năm';
+    $('#roiPaybackSub').textContent = o.id === 'convert' ? 'Chưa gồm ~4–6 tháng thi công cải tạo' : 'Chưa gồm ~10–14 tháng thi công xây mới';
+    $('#roiTblSub').textContent = optTitle(o) + ' · ' + m + ' phòng tháng · ' + n + ' phòng đêm · Tổng mức đầu tư ' + o.costLabel;
+
+    // 1 / 3 / 5 Year table
+    var holdRows = [
+      { label: 'Năm 1', sub: '12 tháng', yrs: 1 },
+      { label: '3 năm', sub: '36 tháng', yrs: 3 },
+      { label: '5 năm', sub: '60 tháng', yrs: 5 }
+    ];
+    $('#roiHoldBody').innerHTML = holdRows.map(function (hr) {
+      var cumLo = yrLo * hr.yrs, cumHi = yrHi * hr.yrs;
+      var recLo = Math.min(100, Math.round((cumLo / capHi) * 100));
+      var recHi = Math.min(100, Math.round((cumHi / capLo) * 100));
+      var remLo = Math.max(0, capLo - cumHi);
+      var remHi = Math.max(0, capHi - cumLo);
+      return '<tr' + (hr.yrs === 5 ? ' class="sum-row"' : '') + '>' +
+        '<td><b>' + esc(hr.label) + '</b><span style="display:block;font-size:.78rem;color:var(--ink-2);font-weight:400">' + esc(hr.sub) + '</span></td>' +
+        '<td class="r num">' + esc(fmtTyRange(cumLo, cumHi)) + '</td>' +
+        '<td class="r num">' + recLo + '–' + recHi + '%</td>' +
+        '<td class="r num">' + (remHi <= 0 ? 'Đã hoàn vốn' : esc(fmtTyRange(remLo, remHi))) + '</td>' +
+        '</tr>';
+    }).join('');
+    $('#roiHoldFoot').textContent = 'Tỷ suất sinh lời (ROI) được tính trên tổng mức đầu tư xây dựng/cải tạo (chưa tính giá trị quyền sử dụng đất sẵn có), trước thuế GTGT & TNCN cho thuê và chi phí lãi vay (nếu vay ngân hàng).';
+
+    // Side-by-side ROI comparison across all build options at the same night/month ratio
+    var ratio = o.rooms ? n / o.rooms : 0.5;
+    $('#roiCmpGrid').innerHTML = sc.options.map(function (opt) {
+      var optN = Math.round(opt.rooms * ratio);
+      var optRow = opt.mix[Math.max(0, Math.min(opt.rooms, optN))];
+      var oYrLo = optRow.netMonthly.low * 12, oYrHi = optRow.netMonthly.high * 12;
+      var oRoiLo = (oYrLo / opt.costMillion.high) * 100;
+      var oRoiHi = (oYrHi / opt.costMillion.low) * 100;
+      var oPbLo = opt.costMillion.low / oYrHi, oPbHi = opt.costMillion.high / oYrLo;
+      return '<button type="button" class="roi-cmp-card" data-opt="' + opt.id + '" aria-pressed="' + (opt.id === st.opt) + '">' +
+        '<b>' + esc(optTitle(opt)) + '</b>' +
+        '<div class="rc-roi num">' + oRoiLo.toFixed(1).replace('.', ',') + '–' + oRoiHi.toFixed(1).replace('.', ',') + '%/năm</div>' +
+        '<span>Vốn đầu tư: ' + esc(opt.costLabel) + '</span>' +
+        '<span>Hoàn vốn dự kiến: ~' + oPbLo.toFixed(1).replace('.', ',') + '–' + oPbHi.toFixed(1).replace('.', ',') + ' năm</span>' +
+        '</button>';
+    }).join('');
+
+    // Tab 2: Flip (0 / 3 / 5 year exit horizons)
+    var curMil = Math.max(1000, (Number(st.curValTy) || 15) * 1000);
+    var txFee = 0.025; // 2% thuế TNCN chuyển nhượng BĐS + ~0.5% công chứng/môi giới
+    var basisLo = curMil + capLo, basisHi = curMil + capHi;
+    var targetGain = Number(st.exitGain) || 0.15;
+    var pctLbl = Math.round(targetGain * 100) + '%';
+
+    var flipHorizons = [
+      { title: 'Bán ngay sau hoàn công', yrs: 0, hi: false },
+      { title: 'Khai thác 3 năm rồi bán', yrs: 3, hi: true },
+      { title: 'Khai thác 5 năm rồi bán', yrs: 5, hi: false }
+    ];
+    $('#flipCards').innerHTML = flipHorizons.map(function (fh) {
+      var rentLo = yrLo * fh.yrs, rentHi = yrHi * fh.yrs;
+      // Break-even sale price after 2.5% transaction fees and accumulated rental gross profit
+      var beLo = Math.max(0, (basisLo - rentHi) / (1 - txFee));
+      var beHi = Math.max(0, (basisHi - rentLo) / (1 - txFee));
+      // Target exit price = basis * (1 + targetGain)
+      var saleLo = basisLo * (1 + targetGain), saleHi = basisHi * (1 + targetGain);
+      var netExitLo = saleLo * (1 - txFee) - basisHi + rentLo;
+      var netExitHi = saleHi * (1 - txFee) - basisLo + rentHi;
+      var capRoiLo = (netExitLo / capHi) * 100;
+      var capRoiHi = (netExitHi / capLo) * 100;
+      return '<article class="flip-card' + (fh.hi ? ' hi' : '') + '">' +
+        '<h4>' + esc(fh.title) + '</h4>' +
+        '<dl class="flip-dl">' +
+          '<div><dt>Tổng giá vốn (Nhà + Đầu tư)</dt><dd class="num">' + esc(fmtTyRange(basisLo, basisHi)) + '</dd></div>' +
+          '<div><dt>Lợi nhuận cho thuê tích lũy</dt><dd class="num">' + (fh.yrs === 0 ? '0 tỷ' : esc(fmtTyRange(rentLo, rentHi))) + '</dd></div>' +
+          '<div><dt>Giá bán hòa vốn (sau phí 2,5%)</dt><dd class="num">' + esc(fmtTyRange(beLo, beHi)) + '</dd></div>' +
+          '<div><dt>Giá bán mục tiêu (+' + pctLbl + ')</dt><dd class="num">' + esc(fmtTyRange(saleLo, saleHi)) + '</dd></div>' +
+          '<div><dt>Lợi nhuận tổng dự kiến</dt><dd class="num">' + esc(fmtTyRange(Math.max(0, netExitLo), Math.max(0, netExitHi))) + '</dd></div>' +
+          '<div><dt>ROI trên vốn xây dựng</dt><dd class="num">' + Math.round(capRoiLo) + '–' + Math.round(capRoiHi) + '%</dd></div>' +
+        '</dl>' +
+        '</article>';
+    }).join('');
+    $('#flipFoot').textContent = 'Cơ sở tính phương án bán (Flip): Tổng giá vốn = Giá trị nhà hiện tại (' + st.curValTy + ' tỷ) + Tổng mức đầu tư (' + o.costLabel + '). Chi phí giao dịch tạm tính 2,5% giá bán (thuế TNCN chuyển nhượng 2% + công chứng/môi giới ~0,5%). Giá bán thực tế phụ thuộc thị trường khu vực, hẻm và pháp lý hoàn công.';
   }
 
   function fmtM(v) {
@@ -1178,6 +1434,31 @@ details.assump-all[open] summary::after{content:"−"}
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var flEl = e.target.closest('[data-fl]');
     if (flEl) { e.preventDefault(); st.activeFloor = flEl.getAttribute('data-fl'); renderAxon(); }
+  });
+
+  // ROI tab & Flip inputs
+  document.addEventListener('click', function (e) {
+    var rTab = e.target.closest('[data-roi-mode]');
+    if (rTab) { st.roiMode = rTab.getAttribute('data-roi-mode'); updateMixAndSummary(); return; }
+    var fChip = e.target.closest('.flip-chip');
+    if (fChip) {
+      st.curValTy = Number(fChip.getAttribute('data-val')) || 15;
+      $('#curValInput').value = st.curValTy;
+      $$('.flip-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === fChip)); });
+      updateMixAndSummary();
+    }
+  });
+  $('#curValInput').addEventListener('input', function (e) {
+    var v = parseFloat(e.target.value);
+    if (!isNaN(v) && v >= 1) {
+      st.curValTy = v;
+      $$('.flip-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(Number(c.getAttribute('data-val')) === v)); });
+      updateMixAndSummary();
+    }
+  });
+  $('#exitGainSel').addEventListener('change', function (e) {
+    st.exitGain = parseFloat(e.target.value) || 0.15;
+    updateMixAndSummary();
   });
 
   // Demo plot/road selectors

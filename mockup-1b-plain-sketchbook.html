@@ -1559,7 +1559,7 @@ h1.hero-h .w{display:inline-block}
 
     function buildOk(el) {
       el.className = 'step done';
-      var rqs = 'plot=' + encodeURIComponent(S.plot || '5x20') + '&road=' + encodeURIComponent(S.road || '6-16') + '&rent=' + encodeURIComponent(S.rent || 'both') + '&who=' + encodeURIComponent(S.who || 'owner') + '&use=' + encodeURIComponent(S.use || 'live') + '&when=' + encodeURIComponent(S.when || '3-6m') + (S.area ? '&area=' + encodeURIComponent(S.area) : '') + (S.name ? '&name=' + encodeURIComponent(S.name) : '');
+      var rqs = 'plot=' + encodeURIComponent(S.plot || '5x20') + '&road=' + encodeURIComponent(S.road || '6-16') + '&rent=' + encodeURIComponent(S.rent || 'both') + '&who=' + encodeURIComponent(S.who || 'owner') + '&use=' + encodeURIComponent(S.use || 'live') + '&when=' + encodeURIComponent(S.when || '3-6m') + '&goal=' + encodeURIComponent(S.goal || 'income') + (S.area ? '&area=' + encodeURIComponent(S.area) : '') + (S.name ? '&name=' + encodeURIComponent(S.name) : '');
       el.innerHTML = '<h2 class="q-h" tabindex="-1">Báo cáo riêng của căn nhà đã sẵn sàng</h2><p>Anh/chị bấm bên dưới để mở trang báo cáo đầy đủ (5 phần: hướng đi, số phòng, bảng chi phí từng hạng mục, thu nhập tham khảo và 5 câu hỏi trước khi gặp nhà thầu).</p>' +
         '<div class="actions"><a class="btn" href="./mockup-1b-report.html?' + rqs + '" id="okGo">Mở báo cáo đầy đủ →</a><button class="btn ghost" type="button" id="okAgain">Làm lại từ đầu</button></div>';
       on($('#okGo', el), 'click', function (e) { e.preventDefault(); var r = $('#report'); if (r) r.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); });
