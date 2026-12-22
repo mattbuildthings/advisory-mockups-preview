@@ -359,89 +359,123 @@ h1.hero-h .w{display:inline-block}
   .conn-h{display:block;left:0;right:0;top:30px;width:100%;height:60px}
 }
 
-/* ================= report + mix ================= */
-.rep-grid{display:grid;gap:36px;margin-top:32px;align-items:start}
-@media (min-width:1000px){.rep-grid{grid-template-columns:5fr 7fr;gap:48px}.rframe{position:sticky;top:92px}}
-.rframe{padding:28px clamp(18px,3vw,28px) 24px;--rot:-.5deg}
-.rf-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.rf-head b{font:700 1.25rem var(--f-display)}
-.rf-head span{font-size:.9375rem;color:var(--ink-2)}
-.rframe h3{font-size:clamp(1.3125rem,2.2vw,1.625rem);margin-bottom:.35em}
-.rf-label{font:600 .875rem var(--f-text);margin:12px 0 8px;color:var(--ink-2)}
-.rf-opts{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
-.rf-o{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 14px;border:1px solid var(--ink);border-radius:var(--r-box);background:var(--paper)}
-.rf-o.muted{border-color:var(--line)}
-.rf-o b{font-weight:600}
-.rf-o small{display:block;font-size:.9375rem;color:var(--ink-2)}
+/* ================= report + mix (broadsheet plate) ================= */
+.rep-stack{display:grid;gap:26px;margin-top:32px}
+.rframe{padding:24px clamp(18px,3vw,28px) 22px;--rot:-.35deg}
+.rf-top{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px dashed var(--dot)}
+.rf-top-l{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.rf-top-l b{font:700 1.25rem var(--f-display)}
+.rf-top-l span{font-size:.9375rem;color:var(--ink-2)}
+.rf-top-sub{margin:0;font-size:.9375rem;color:var(--ink-2);max-width:58ch}
+.rf-opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:860px){.rf-opts{grid-template-columns:repeat(3,1fr);gap:12px}}
+.rf-o{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);align-content:start}
+.rf-o.muted{border-style:dashed;border-color:var(--dot)}
+.rf-o.clickable{cursor:pointer;transition:background-color var(--dur-fast),box-shadow var(--dur-fast)}
+.rf-o.clickable:hover{background:var(--hl-soft)}
+.rf-o.is-active{background:var(--hl-soft);box-shadow:0 2px 0 var(--ink)}
+.rf-o b{font-weight:600;line-height:1.35}
+.rf-o small{display:block;font-size:.875rem;color:var(--ink-2)}
 .rf-c{font:700 1.125rem var(--f-display);text-align:right;white-space:nowrap}
-.rf-o .lk{grid-column:1/-1;justify-self:start}
+.rf-o .lk{grid-column:1/-1;justify-self:start;margin-top:4px}
 .cap{font-size:.9375rem;color:var(--ink-2);margin:12px 0 0}
 
-.mix{padding:clamp(22px,3vw,30px);--rot:.4deg}
-.mix h3.m-h{font-size:clamp(1.4375rem,2.4vw,1.875rem);margin-bottom:.3em}
-.mix .sub-h{font-size:clamp(1.3125rem,2.2vw,1.625rem);margin:28px 0 .35em}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);margin:14px 0 8px}
+.mix{padding:clamp(18px,3vw,30px);--rot:.25deg}
+.mix-opt-bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);flex:1 1 360px;max-width:580px}
 .seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 8px);background:var(--hl);border:1.5px solid var(--ink);border-radius:6px;
   transform:translateX(calc(var(--i,0) * (100% + 8px)));transition:transform var(--dur-base) var(--ease-out-expo)}
-.seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:8px 10px;background:none;border:0;border-radius:6px;font:500 .96875rem/1.3 var(--f-text);text-align:center;cursor:pointer}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:8px 12px;background:none;border:0;border-radius:6px;font:500 .96875rem/1.3 var(--f-text);text-align:center;cursor:pointer}
 .seg button[aria-checked=true]{font-weight:700}
-.seg .ck{flex:none;width:18px;height:18px;display:none}
+.seg .ck{flex:none;width:16px;height:16px;display:none}
 .seg button[aria-checked=true] .ck{display:block}
-.optinfo{margin:0 0 4px;font-size:.9375rem;color:var(--ink-2)}
+.optinfo{margin:0;font-size:.9375rem;color:var(--ink-2);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .optinfo b{color:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 10px;font-size:.9375rem}
-.legend span{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.sw-m,.sw-n{display:inline-block;width:24px;height:18px;border:1.5px solid var(--ink);border-radius:4px}
+
+/* top controls strip (slider + 3-way preset pill) */
+.ctrl-strip{display:grid;gap:14px 20px;align-items:center;padding:14px 16px;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r-box);margin-bottom:20px}
+@media (min-width:900px){.ctrl-strip{grid-template-columns:1.15fr auto;gap:14px 24px}}
+.ctrl-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:4px}
+.ctrl-ex{margin:0;font-weight:700;font-size:1rem;color:var(--ink)}
+.readout{margin:0;font:500 .875rem var(--f-mono);color:var(--ink-2)}
+.srow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.srow .rng{min-width:0}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;--p:50%}
+.rng::-webkit-slider-runnable-track{height:9px;border-radius:99px;box-shadow:0 0 0 1.5px var(--ink);background:linear-gradient(to right,var(--ink) var(--p),var(--paper) var(--p))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-8.5px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
+.rng::-moz-range-track{height:9px;border-radius:99px;box-shadow:0 0 0 1.5px var(--ink);background:var(--paper)}
+.rng::-moz-range-progress{height:9px;border-radius:99px;background:var(--ink)}
+.rng::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
+.rng:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.sbtn{width:44px;height:44px;border-radius:8px}
+
+.pseg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:var(--r-box);padding:3px;gap:3px;background:var(--paper)}
+.pseg button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:6px 10px;border:0;border-radius:5px;background:transparent;color:var(--ink);font:600 .875rem/1.25 var(--f-text);cursor:pointer;white-space:nowrap;transition:background-color var(--dur-fast),color var(--dur-fast)}
+.pseg button:hover{background:var(--hl-soft)}
+.pseg button[aria-pressed=true]{background:var(--ink);color:var(--hl)}
+.pseg .pck{display:none;font-weight:700}
+.pseg button[aria-pressed=true] .pck{display:inline}
+@media (max-width:480px){.pseg button{font-size:.8125rem;padding:6px 6px;white-space:normal}}
+
+/* 2-column plate: floor diagram left + revenue table right */
+.plate-grid{display:grid;gap:22px;align-items:start}
+@media (min-width:960px){.plate-grid{grid-template-columns:minmax(330px,4.8fr) minmax(0,7.2fr);gap:24px}}
+.plan-col,.tbl-col{background:var(--paper);border:1.5px solid var(--line,var(--dot));border-radius:var(--r-box);padding:18px}
+.plan-col h3.m-h{font-size:clamp(1.375rem,2.2vw,1.75rem);margin:0 0 6px}
+.plan-col .plan-sub{margin:0 0 10px;font-size:.9375rem;color:var(--ink-2)}
+.plan-hint{margin:0 0 10px;font:500 .8125rem/1.4 var(--f-mono);color:var(--ink-2)}
+
+/* clickable Tháng / Đêm toggle buttons above diagram */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ltog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:var(--r-box);background:var(--paper);color:var(--ink);font:600 .9375rem/1.2 var(--f-text);cursor:pointer;transition:background-color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-press)}
+.ltog:hover{background:var(--hl-soft)}
+.ltog:active{transform:translateY(1px)}
+.ltog[aria-pressed=true]{background:var(--hl-soft);box-shadow:0 2px 0 var(--ink);font-weight:700}
+.ltog .ltog-state{font:500 .75rem/1 var(--f-mono);color:var(--ink-2);padding:2px 6px;border-radius:99px;border:1px solid var(--line,var(--dot));background:var(--paper)}
+.ltog[aria-pressed=true] .ltog-state{background:var(--ink);color:var(--hl);border-color:var(--ink)}
+.sw-m,.sw-n{display:inline-block;width:22px;height:16px;border:1.5px solid var(--ink);border-radius:4px;flex:none}
 .sw-m{background:var(--mint)}
-.sw-n{background-color:var(--blush);background-image:repeating-linear-gradient(45deg,rgba(36,27,21,.3) 0 2px,transparent 2px 7px)}
-.hint{margin:0 0 8px;font:400 .9375rem/1.4 var(--f-text);color:var(--ink-2);transition:opacity var(--dur-base)}
-.hint.gone{opacity:0;pointer-events:none}
+.sw-n{background-color:var(--blush);background-image:repeating-linear-gradient(45deg,rgba(36,27,21,.28) 0 2px,transparent 2px 7px)}
+
 .stack{display:grid;gap:6px;padding:10px;border:1.5px solid var(--ink);border-radius:var(--r-panel);background-color:var(--paper)}
-.tumrow,.ground{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font:500 .8125rem/1.3 var(--f-mono);color:var(--ink-2);text-align:center}
-.tumrow{border-color:var(--line-ink);border-radius:6px 6px 3px 3px}
-.rowp{display:grid;grid-template-columns:86px repeat(var(--n,3),1fr);gap:6px}
-.core{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 6px;border:1.5px solid var(--ink);border-radius:6px;background-color:var(--paper);
-  background-image:repeating-linear-gradient(135deg,rgba(36,27,21,.14) 0 1.5px,transparent 1.5px 7px);font:500 .8125rem/1.3 var(--f-text);color:var(--ink-2);white-space:nowrap}
-.core b{font:700 .875rem/1.3 var(--f-text);color:var(--ink)}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);cursor:pointer;
-  background-color:var(--mint);transition:background-color var(--dur-base) var(--ease-out-expo)}
-.tile .tm{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.96875rem}
-.tile .tm svg{width:14px;height:14px;display:none}
-.tile .ta{font:500 .8125rem var(--f-mono);color:var(--ink)}
+.tumrow,.ground{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 10px;border:1.5px dashed var(--dot);border-radius:6px;font:500 .8125rem/1.3 var(--f-mono);color:var(--ink-2);text-align:center}
+.tumrow{border-style:solid;border-color:var(--ink-2);border-radius:6px 6px 3px 3px}
+.rowp{display:grid;grid-template-columns:80px repeat(var(--n,3),1fr);gap:6px}
+.core{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 5px;border:1.5px solid var(--ink);border-radius:6px;background-color:var(--paper);
+  background-image:repeating-linear-gradient(135deg,rgba(36,27,21,.14) 0 1.5px,transparent 1.5px 7px);font:500 .75rem/1.25 var(--f-text);color:var(--ink-2);white-space:nowrap}
+.core b{font:700 .8125rem/1.25 var(--f-text);color:var(--ink)}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px;padding:6px 4px;border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);cursor:pointer;
+  background-color:var(--mint);transition:background-color var(--dur-base) var(--ease-out-expo),transform var(--dur-press)}
+.tile .tm{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.9375rem}
+.tile .tm svg{width:13px;height:13px;display:none}
+.tile .ta{font:500 .75rem var(--f-mono);color:var(--ink)}
 .tile[aria-pressed=true]{background-color:var(--blush);background-image:repeating-linear-gradient(45deg,rgba(36,27,21,.26) 0 2px,transparent 2px 9px)}
 .tile[aria-pressed=true] .tm svg{display:block}
 .tile:active{transform:translateY(1px)}
-.plan-cap{margin:8px 0 0;font:500 .8125rem var(--f-mono);color:var(--ink-2)}
-.srow{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;margin-top:18px}
-.srow .rng{min-width:0}
-.rng{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:0;background:transparent;cursor:pointer;--p:50%}
-.rng::-webkit-slider-runnable-track{height:10px;border-radius:99px;box-shadow:0 0 0 1.5px var(--ink);background:linear-gradient(to right,var(--hl) var(--p),var(--paper) var(--p))}
-.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
-.rng::-moz-range-track{height:10px;border-radius:99px;box-shadow:0 0 0 1.5px var(--ink);background:var(--paper)}
-.rng::-moz-range-progress{height:10px;border-radius:99px;background:var(--hl)}
-.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
-.rng:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.readout{margin:10px 0 0;text-align:center;font:700 1.1875rem var(--f-display)}
-.ends{display:flex;justify-content:space-between;gap:12px;margin:2px 0 0;font-size:.9375rem;color:var(--ink-2)}
-.out{margin-top:22px;padding:20px 18px;border:1.5px solid var(--ink);border-radius:var(--r-panel);background-color:var(--paper)}
-.out-ex{margin:0 0 4px;font:500 .875rem var(--f-mono);color:var(--ink-2)}
-.out-l{margin:0 0 4px;font-weight:600}
-.out-n{margin:0 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.out-n .num{font:800 clamp(2.25rem,6.5vw,3.25rem)/1.1 var(--f-display);letter-spacing:-.02em}
-.out-n .per{font-weight:600;font-size:1.1875rem}
-.gross{margin:0 0 16px;color:var(--ink-2);font-size:.96875rem}
-.bars{display:grid;gap:12px;margin-bottom:16px}
-.bar .bl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9375rem}
-.bar .bl b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.trk{position:relative;height:14px;margin-top:4px;border-radius:99px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/25% 100%;border-bottom:1px solid var(--line)}
-.band-b{position:absolute;top:1px;bottom:1px;left:0;width:0;border:1.5px solid var(--ink);border-radius:4px;transition:left var(--dur-base) var(--ease-out-expo),width var(--dur-base) var(--ease-out-expo)}
-.band-b.m{background:var(--mint)}
-.band-b.n{background-color:var(--blush);background-image:repeating-linear-gradient(45deg,rgba(36,27,21,.26) 0 2px,transparent 2px 8px)}
-.band-b.c{background:var(--hl)}
-.bar.cur .bl b{font-size:1.0625rem}
-.means{margin:0;padding:12px 14px;background:var(--hl-soft);border-radius:var(--r-box);font-size:.96875rem}
-.assume{margin:18px 0 0;font-size:.9375rem;color:var(--ink-2);padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-box)}
-.calls{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:20px}
+.plan-cap{margin:10px 0 0;font:500 .8125rem/1.45 var(--f-mono);color:var(--ink-2)}
+
+/* interactive revenue table (right column) */
+.tbl-cap{margin:0 0 10px;font:500 .8125rem/1.4 var(--f-mono);color:var(--ink-2)}
+.mob-cur{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px;margin-bottom:12px;background:var(--hl-soft);border-left:3.5px solid var(--terracotta);border-radius:6px}
+.mob-cur .mc-l{font:500 .75rem/1.3 var(--f-mono);color:var(--ink-2)}
+.mob-cur .mc-v{font:700 1.0625rem/1.25 var(--f-display);color:var(--ink);margin-top:2px}
+@media (min-width:720px){.mob-cur{display:none}}
+.mix-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+.mix-tbl th{text-align:left;font:500 .8125rem/1.35 var(--f-mono);color:var(--ink-2);padding:0 8px 10px;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+.mix-tbl th.num-col,.mix-tbl td.num-col{text-align:right}
+.mix-tbl tbody tr{cursor:pointer;border-bottom:1px solid var(--line,var(--dot));transition:background-color var(--dur-fast)}
+.mix-tbl tbody tr:hover{background:rgba(255,233,92,.28)}
+.mix-tbl tbody tr[aria-selected=true]{background:var(--hl-soft);font-weight:700}
+.mix-tbl tbody tr[aria-selected=true] td:first-child{box-shadow:inset 3.5px 0 0 var(--terracotta)}
+.mix-tbl td{padding:10px 8px;font-size:.96875rem;line-height:1.35;color:var(--ink);white-space:nowrap}
+@media (max-width:600px){
+  .mix-tbl th{font-size:.72rem;padding:0 4px 8px}
+  .mix-tbl td{font-size:.8125rem;padding:9px 4px}
+}
+.assume{margin:14px 0 0;font-size:.875rem;line-height:1.55;color:var(--ink-2)}
+.tbl-note{margin:8px 0 0;font:500 .8125rem/1.45 var(--f-mono);color:var(--ink-2)}
+.means{margin:12px 0 0;padding:10px 12px;background:var(--hl-soft);border-radius:var(--r-box);font-size:.9375rem}
+.calls{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:16px}
 .calls .lnk{display:inline-flex;align-items:center;min-height:46px;font-weight:600;color:var(--ink-2)}
 .calls .lnk[aria-disabled=true]{text-decoration:underline;text-underline-offset:4px;cursor:not-allowed}
 .nodata{padding:14px;border:1.5px solid var(--rust-s);border-radius:var(--r-box);color:var(--rust-s);font-weight:600}
@@ -700,67 +734,94 @@ h1.hero-h .w{display:inline-block}
       <h2 class="sec-h" id="rep-h">Một trang để cả nhà cùng xem.</h2>
       <p class="lead">Mọi giả định đều ghi rõ, là ví dụ, không phải cam kết. Gửi được qua Zalo, in được ra giấy.</p>
     </div>
-    <div class="rep-grid">
-      <aside class="rframe card reveal" aria-label="Báo cáo mẫu">
+    <div class="rep-stack">
+      <aside class="rframe card reveal" aria-label="Chi phí từng cách">
         <i class="tape tl" aria-hidden="true"></i><i class="tape tr" aria-hidden="true"></i>
-        <div class="rf-head"><b>Báo cáo mẫu</b><span>Theo mức tầng được phép</span></div>
-        <h3>Chi phí từng cách.</h3>
-        <p>Cải tạo giữ khung hay xây mới, mỗi cách một khoảng chi phí, kèm những khoản báo giá thường bỏ sót.</p>
-        <p class="rf-label">Chi phí tham khảo · nhà ví dụ</p>
+        <div class="rf-top">
+          <div class="rf-top-l"><b>Chi phí từng cách.</b><span>Theo mức tầng được phép · nhà ví dụ 5 × 20 m</span></div>
+          <p class="rf-top-sub">Cải tạo giữ khung hay xây mới, mỗi cách một khoảng chi phí, kèm những khoản báo giá thường bỏ sót.</p>
+        </div>
         <ul class="rf-opts" id="rfOpts"></ul>
         <noscript><p class="small">Các con số ví dụ cần JavaScript để hiển thị.</p></noscript>
-        <div class="blurrows" aria-hidden="true">
-          <div class="brow"><span>Phần thô và móng</span><span class="bv">0.000 triệu</span></div>
-          <div class="brow"><span>Thang máy</span><span class="bv">000 triệu</span></div>
-          <div class="brow"><span>Phòng cháy chữa cháy</span><span class="bv">000 triệu</span></div>
-          <div class="brow"><span>Thu nhập theo tháng</span><span class="bv">00–00 triệu</span></div>
-        </div>
         <p class="cap">Báo cáo mở ngay sau khi anh/chị để lại số Zalo.</p>
       </aside>
 
       <div class="mix card reveal" id="mix" aria-labelledby="mixh">
         <i class="tape tc" aria-hidden="true"></i>
-        <h3 class="m-h" id="mixh">Xây được mấy phòng.</h3>
-        <p>Cầu thang, thang máy và hành lang chiếm một phần mỗi tầng. Báo cáo tính số phòng theo mức tầng được phép với đường trước nhà.</p>
-        <div class="seg" id="seg" role="radiogroup" aria-label="Chọn cách làm"></div>
-        <p class="optinfo" id="optinfo"></p>
-
-        <h3 class="sub-h">Theo tháng hay theo đêm.</h3>
-        <p>Cho thuê theo đêm có thể thu cao hơn nếu kín phòng, nhưng tốn công, tốn phí các trang đặt phòng, dọn phòng. Theo tháng ổn định hơn. Báo cáo cho anh/chị thử chia phòng.</p>
-
-        <div class="legend" aria-hidden="true"><span><i class="sw-m"></i>Tháng</span><span><i class="sw-n"></i>Đêm</span></div>
-        <p class="hint" id="hint">Kéo thanh trượt hoặc chạm từng phòng để đổi theo tháng / theo đêm.</p>
-        <div class="stack" id="stack"></div>
-        <p class="plan-cap">Mặt bằng một tầng · minh hoạ</p>
-
-        <div class="srow" role="group" aria-label="Chia phòng theo tháng và theo đêm">
-          <button class="sbtn" id="minus" type="button" aria-label="Bớt một phòng theo đêm">−</button>
-          <input class="rng" id="rng" type="range" min="0" max="9" step="1" value="5" aria-describedby="readout">
-          <button class="sbtn" id="plus" type="button" aria-label="Thêm một phòng theo đêm">+</button>
+        <div class="mix-opt-bar">
+          <div class="seg" id="seg" role="radiogroup" aria-label="Chọn cách làm"></div>
+          <p class="optinfo" id="optinfo"></p>
         </div>
-        <div class="ends" aria-hidden="true"><span>Tất cả theo tháng</span><span>Tất cả theo đêm</span></div>
-        <p class="readout num" id="readout" aria-live="off"></p>
 
-        <div class="out" id="out">
-          <p class="out-ex num" id="outEx"></p>
-          <p class="out-l">Còn lại mỗi tháng, sau chi phí vận hành (ví dụ)</p>
-          <p class="out-n" aria-hidden="true"><span class="num" id="outNet"></span><span class="per">/tháng</span></p>
-          <span class="sr" id="outLive" aria-live="polite"></span>
-          <p class="gross num" id="outGross"></p>
-          <div class="bars" id="bars"></div>
-          <p class="means"><b>Nghĩa là:</b> thêm phòng theo đêm có thể thu nhiều hơn, nhưng cũng nhiều việc và nhiều chi phí hơn.</p><!-- NEW copy: UX-10 -->
+        <div class="ctrl-strip">
+          <div>
+            <div class="ctrl-top">
+              <p class="ctrl-ex num" id="outEx"></p>
+              <p class="readout num" id="readout" aria-live="off"></p>
+            </div>
+            <div class="srow" role="group" aria-label="Chia phòng theo tháng và theo đêm">
+              <button class="sbtn" id="minus" type="button" aria-label="Bớt một phòng theo đêm">−</button>
+              <input class="rng" id="rng" type="range" min="0" max="9" step="1" value="5" aria-describedby="readout">
+              <button class="sbtn" id="plus" type="button" aria-label="Thêm một phòng theo đêm">+</button>
+            </div>
+          </div>
+          <div class="pseg" id="pseg" role="group" aria-label="Chọn nhanh cách cho thuê">
+            <button type="button" data-preset="month" aria-pressed="false"><span class="pck" aria-hidden="true">✓</span><span>Tất cả theo tháng</span></button>
+            <button type="button" data-preset="mix" aria-pressed="true"><span class="pck" aria-hidden="true">✓</span><span>Kết hợp</span></button>
+            <button type="button" data-preset="night" aria-pressed="false"><span class="pck" aria-hidden="true">✓</span><span>Tất cả theo đêm</span></button>
+          </div>
         </div>
-        <p class="assume" id="assume"></p>
-        <div class="acc inline boxed" id="calcAcc">
-          <h4 class="acc-h"><button type="button" aria-expanded="false" aria-controls="calcP" id="calcB"><svg class="chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Xem cách tính</span></button></h4>
-          <div class="acc-p" id="calcP" role="region" aria-labelledby="calcB"><div class="acc-in"><div id="calcBody"></div></div></div>
+
+        <div class="plate-grid">
+          <div class="plan-col">
+            <h3 class="m-h" id="mixh">Xây được mấy phòng.</h3>
+            <p class="plan-sub">Cầu thang, thang máy và hành lang chiếm một phần mỗi tầng. Báo cáo tính số phòng theo mức tầng được phép với đường trước nhà.</p>
+            <p class="plan-hint">Mặt bằng một tầng · minh hoạ · chạm từng phòng hoặc bấm Tháng / Đêm để bật tắt</p>
+            <div class="legend" role="group" aria-label="Bật tắt nhanh theo tháng hoặc theo đêm">
+              <button type="button" class="ltog" id="togMonth" data-mode="month" aria-pressed="false">
+                <i class="sw-m" aria-hidden="true"></i><span>Tháng</span><span class="ltog-state" id="togMonthCnt"></span>
+              </button>
+              <button type="button" class="ltog" id="togNight" data-mode="night" aria-pressed="false">
+                <i class="sw-n" aria-hidden="true"></i><span>Đêm</span><span class="ltog-state" id="togNightCnt"></span>
+              </button>
+            </div>
+            <div class="stack" id="stack"></div>
+            <p class="plan-cap" id="planCap"></p>
+          </div>
+
+          <div class="tbl-col">
+            <p class="tbl-cap num" id="tblCap"></p>
+            <div class="mob-cur" id="mobCur">
+              <div><div class="mc-l">Cách chia đang chọn</div><div class="mc-v num" id="mobSplit">—</div></div>
+              <div><div class="mc-l">Còn lại mỗi tháng (ví dụ)</div><div class="mc-v num" id="mobNet">—</div></div>
+            </div>
+            <span class="sr" id="outLive" aria-live="polite"></span>
+            <table class="mix-tbl" id="mixTbl" aria-label="Bảng so sánh thu nhập tham khảo theo cách chia phòng">
+              <thead>
+                <tr>
+                  <th scope="col">Theo tháng</th>
+                  <th scope="col">Theo đêm</th>
+                  <th scope="col" class="num-col">Còn lại mỗi tháng (ví dụ)</th>
+                  <th scope="col" class="num-col">Doanh thu trước chi phí</th>
+                </tr>
+              </thead>
+              <tbody id="mixTbody"></tbody>
+            </table>
+            <p class="assume" id="assume"></p>
+            <p class="tbl-note">Con số ví dụ để tham khảo. Báo cáo sẽ tính theo căn nhà của anh/chị.</p>
+            <p class="means"><b>Nghĩa là:</b> thêm phòng theo đêm có thể thu nhiều hơn, nhưng cũng nhiều việc và nhiều chi phí hơn.</p><!-- NEW copy: UX-10 -->
+            <div class="acc inline boxed" id="calcAcc">
+              <h4 class="acc-h"><button type="button" aria-expanded="false" aria-controls="calcP" id="calcB"><svg class="chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Xem cách tính thu nhập ví dụ</span></button></h4>
+              <div class="acc-p" id="calcP" role="region" aria-labelledby="calcB"><div class="acc-in"><div id="calcBody"></div></div></div>
+            </div>
+            <div class="calls">
+              <a class="btn ghost sm" href="#" aria-disabled="true" data-zalo>Gọi Zalo 20 phút</a>
+              <a class="lnk" href="#" aria-disabled="true" data-zalo>Đặt lịch gọi Zalo 20 phút</a>
+              <span class="zalo-note ph" style="display:inline-block;margin:0">[Số Zalo]</span>
+            </div>
+            <noscript><p class="nodata">Phần chia phòng cần JavaScript để chạy.</p></noscript>
+          </div>
         </div>
-        <div class="calls">
-          <a class="btn ghost sm" href="#" aria-disabled="true" data-zalo>Gọi Zalo 20 phút</a>
-          <a class="lnk" href="#" aria-disabled="true" data-zalo>Đặt lịch gọi Zalo 20 phút</a>
-        </div>
-        <span class="zalo-note ph" style="display:inline-block;margin-top:2px">[Số Zalo]</span>
-        <noscript><p class="nodata">Phần chia phòng cần JavaScript để chạy.</p></noscript>
       </div>
     </div>
   </div>
@@ -1179,32 +1240,41 @@ h1.hero-h .w{display:inline-block}
     [['rebuild-low', false], ['convert', false], ['rebuild-high', true]].forEach(function (p) {
       var o = optOf(sc, p[0]); if (!o) return;
       var label = o.id === 'convert' ? L.optConvert(o.rooms) : L.optRebuild(o.floors, o.rooms);
-      html += '<li class="rf-o' + (p[1] ? ' muted' : '') + '"><div><b>' + esc(label) + '</b>' + (p[1] ? '<small>Thêm một tầng</small>' : '') + '</div><div class="rf-c num">' + esc(o.costLabel) + '</div>' + lkChip(o) + '</li>';
+      var clickCls = p[1] ? ' muted' : ' clickable';
+      html += '<li class="rf-o' + clickCls + '" data-rf-opt="' + p[0] + '"' + (p[1] ? '' : ' tabindex="0" role="button"') + '><div><b>' + esc(label) + '</b>' + (p[1] ? '<small>Thêm một tầng</small>' : '') + '</div><div class="rf-c num">' + esc(o.costLabel) + '</div>' + lkChip(o) + '</li>';
     });
     ul.innerHTML = html;
   }
 
-  /* ---------- signature B: room-tile mix widget ---------- */
+  /* ---------- signature B: room-tile + revenue table mix widget ---------- */
   function mixWidget() {
     var rootEl = $('#mix');
     if (!rootEl) return;
     if (!D) { rootEl.insertAdjacentHTML('beforeend', '<p class="nodata">' + NODATA + '</p>'); return; }
     var sc = D.scenarios[D.sample.key];
     var seg = $('#seg'), info = $('#optinfo'), stack = $('#stack'), rng = $('#rng'), minus = $('#minus'), plus = $('#plus');
-    var readout = $('#readout'), outEx = $('#outEx'), outNet = $('#outNet'), outLive = $('#outLive'), outGross = $('#outGross');
-    var barsEl = $('#bars'), assume = $('#assume'), calc = $('#calcBody'), hint = $('#hint');
+    var pseg = $('#pseg'), togMonth = $('#togMonth'), togNight = $('#togNight');
+    var togMonthCnt = $('#togMonthCnt'), togNightCnt = $('#togNightCnt'), planCap = $('#planCap');
+    var readout = $('#readout'), outEx = $('#outEx'), outLive = $('#outLive');
+    var tblCap = $('#tblCap'), mixTbody = $('#mixTbody'), mobSplit = $('#mobSplit'), mobNet = $('#mobNet');
+    var assume = $('#assume'), calc = $('#calcBody'), rfOpts = $('#rfOpts');
     var order = ['rebuild-low', 'convert'];
-    var st = { opt: 'rebuild-low', tiles: [], prevNet: null, touched: false };
+    var st = { opt: 'rebuild-low', tiles: [], lastMixN: D.sample.defaultNightRooms };
     var tilesEl = [];
 
     function curOpt() { return optOf(sc, st.opt); }
     function nights() { var n = 0; st.tiles.forEach(function (t) { if (t) n++; }); return n; }
-    function setNights(n) { st.tiles = st.tiles.map(function (_, i) { return i < n; }); }
-    function touch() { if (!st.touched) { st.touched = true; if (hint) hint.classList.add('gone'); } }
+    function setNights(n) {
+      var o = curOpt();
+      var clamped = Math.max(0, Math.min(o.rooms, n));
+      if (clamped > 0 && clamped < o.rooms) st.lastMixN = clamped;
+      st.tiles = [];
+      for (var i = 0; i < o.rooms; i++) st.tiles.push(i < clamped);
+    }
 
     function buildSeg() {
       var html = '<i class="thumb" aria-hidden="true"></i>';
-      order.forEach(function (id, i) {
+      order.forEach(function (id) {
         var o = optOf(sc, id); if (!o) return;
         var label = id === 'convert' ? L.optConvert(o.rooms) : L.optRebuild(o.floors, o.rooms);
         html += '<button type="button" role="radio" data-opt="' + id + '" aria-checked="' + (id === st.opt) + '" tabindex="' + (id === st.opt ? 0 : -1) + '">' + ICON.check.replace('<svg ', '<svg class="ck" ') + '<span>' + esc(label) + '</span></button>';
@@ -1212,9 +1282,10 @@ h1.hero-h .w{display:inline-block}
       seg.innerHTML = html;
       seg.style.setProperty('--i', order.indexOf(st.opt));
     }
+
     function buildStack() {
       var o = curOpt(), per = sc.roomsPerFloor, rows = Math.ceil(o.rooms / per), html = '', k = 0;
-      html += '<div class="tumrow">' + glossify('Tum') + ' · không tính phòng</div>';
+      if (o.hasTum) html += '<div class="tumrow">' + glossify('Tum') + ' · không tính phòng</div>';
       for (var r = 0; r < rows; r++) {
         var floor = o.floors - r, n = Math.min(per, o.rooms - r * per);
         html += '<div class="rowp" style="--n:' + n + '"><div class="core"><b>Tầng ' + floor + '</b><span>Thang bộ</span><span>thang máy</span></div>';
@@ -1223,95 +1294,192 @@ h1.hero-h .w{display:inline-block}
         }
         html += '</div>';
       }
-      html += '<div class="ground">Tầng trệt · không tính phòng</div>';
+      html += '<div class="ground">Tầng trệt · lối vào, chỗ để xe · không tính phòng</div>';
       stack.innerHTML = html;
       tilesEl = $$('.tile', stack);
-      // floor label per tile for the accessible name
       tilesEl.forEach(function (t, i) { t.setAttribute('data-floor', o.floors - Math.floor(i / per)); });
-      var bhtml = '';
-      [['m', L.allLongN(o.rooms)], ['c', 'Cách chia hiện tại'], ['n', L.allShortN(o.rooms)]].forEach(function (b) {
-        bhtml += '<div class="bar' + (b[0] === 'c' ? ' cur' : '') + '" data-k="' + b[0] + '"><div class="bl"><span>' + esc(b[1]) + '</span><b class="num"></b></div><div class="trk"><i class="band-b ' + b[0] + '"></i></div></div>';
-      });
-      barsEl.innerHTML = bhtml;
+
+      if (planCap) {
+        planCap.innerHTML = 'Mỗi tầng gồm thang bộ + thang máy và ' + per + ' phòng khoảng ' + esc(o.roomM2) + ' m²' +
+          (o.hasTum ? ', kèm phần ' + glossify('tum') + ' che cầu thang trên mái.' : '.');
+      }
+
+      // build full revenue table rows (0 night -> all night)
+      if (mixTbody) {
+        mixTbody.innerHTML = o.mix.map(function (row) {
+          return '<tr data-n="' + row.nightRooms + '" tabindex="0" aria-selected="false">' +
+            '<td>' + row.monthRooms + ' phòng</td>' +
+            '<td>' + row.nightRooms + ' phòng</td>' +
+            '<td class="num-col">' + esc(row.netLabel) + '</td>' +
+            '<td class="num-col">' + esc(row.grossLabel) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+      if (tblCap) {
+        tblCap.textContent = 'Ví dụ với ' + o.rooms + ' phòng · nhà ví dụ ' + D.sample.plotLabel + ', ' +
+          (o.id === 'convert' ? 'cải tạo giữ khung ' + o.floors + ' tầng' : o.floors + ' tầng + tum');
+      }
     }
-    function bandSet(k, row, max) {
-      var bar = $('.bar[data-k="' + k + '"]', barsEl); if (!bar) return;
-      $('b', bar).textContent = row.netLabel;
-      var band = $('.band-b', bar), lo = row.netMonthly.low / max * 100, hi = row.netMonthly.high / max * 100;
-      band.style.left = lo + '%'; band.style.width = Math.max(1.5, hi - lo) + '%';
-    }
-    function update(first) {
+
+    function update() {
       var o = curOpt(), n = nights(), m = o.rooms - n, row = mixRow(o, n), per = sc.roomsPerFloor;
-      // tiles
+      if (n > 0 && n < o.rooms) st.lastMixN = n;
+
+      // room tiles
       tilesEl.forEach(function (t, i) {
         var night = !!st.tiles[i], fl = t.getAttribute('data-floor');
         t.setAttribute('aria-pressed', String(night));
         t.querySelector('.tl').textContent = night ? 'Đêm' : 'Tháng';
         t.setAttribute('aria-label', 'Phòng ' + (i + 1) + ', tầng ' + fl + ', ' + o.roomM2 + ' m²: cho thuê ' + (night ? 'theo đêm' : 'theo tháng') + '. Chạm để đổi.');
       });
-      // slider
+
+      // Tháng / Đêm toggle buttons above diagram
+      if (togMonth) {
+        togMonth.setAttribute('aria-pressed', String(m > 0));
+        if (togMonthCnt) togMonthCnt.textContent = m > 0 ? m + ' phòng' : 'Tắt';
+      }
+      if (togNight) {
+        togNight.setAttribute('aria-pressed', String(n > 0));
+        if (togNightCnt) togNightCnt.textContent = n > 0 ? n + ' phòng' : 'Tắt';
+      }
+
+      // 3-way preset pill
+      if (pseg) {
+        var preset = n === 0 ? 'month' : (n === o.rooms ? 'night' : 'mix');
+        $$('button[data-preset]', pseg).forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-preset') === preset));
+        });
+      }
+
+      // slider & readouts
       rng.max = String(o.rooms); rng.value = String(n);
       rng.style.setProperty('--p', (o.rooms ? n / o.rooms * 100 : 0) + '%');
-      var vt = m + ' phòng theo tháng, ' + n + ' phòng theo đêm';
-      rng.setAttribute('aria-valuetext', vt);
+      rng.setAttribute('aria-valuetext', m + ' phòng theo tháng, ' + n + ' phòng theo đêm');
       minus.disabled = n <= 0; plus.disabled = n >= o.rooms;
       minus.style.opacity = n <= 0 ? '.4' : ''; plus.style.opacity = n >= o.rooms ? '.4' : '';
-      readout.textContent = m + ' theo tháng · ' + n + ' theo đêm';
+      readout.textContent = m + ' tháng · ' + n + ' đêm';
       outEx.textContent = L.mixExample(o.rooms, m, n);
-      // output (live region updated once with the final label)
-      if (first) { outNet.textContent = row.netLabel; } else { tickLabel(outNet, row.netLabel, st.prevNet, null); }
       outLive.textContent = 'Còn lại mỗi tháng khoảng ' + row.netLabel + ', ví dụ';
-      st.prevNet = row.netLabel;
-      outGross.textContent = L.mixGross(row.grossLabel);
-      var max = o.mix[o.rooms].netMonthly.high;
-      bandSet('m', o.mix[0], max); bandSet('c', row, max); bandSet('n', o.mix[o.rooms], max);
-      // cách tính
-      var html = '';
-      if (m > 0) html += '<p><b>Theo tháng:</b> ' + m + ' phòng × ' + esc(A.longRent) + ' × ' + esc(A.longOcc) + ' phòng có khách</p>';
-      if (n > 0) html += '<p><b>Theo đêm:</b> ' + n + ' phòng × ' + esc(A.nightly) + ' × ' + esc(A.daysPerMonth) + ' đêm × ' + esc(A.shortOcc) + ' đêm có khách</p>';
+      if (mobSplit) mobSplit.textContent = m + ' tháng · ' + n + ' đêm';
+      if (mobNet) mobNet.textContent = row.netLabel;
+
+      // highlight active row in revenue table
+      if (mixTbody) {
+        $$('tr[data-n]', mixTbody).forEach(function (tr) {
+          tr.setAttribute('aria-selected', String(+tr.getAttribute('data-n') === n));
+        });
+      }
+
+      // sync cost cards active state
+      if (rfOpts) {
+        $$('[data-rf-opt]', rfOpts).forEach(function (li) {
+          li.classList.toggle('is-active', li.getAttribute('data-rf-opt') === st.opt);
+        });
+      }
+
+      // cách tính accordion
+      var html = '<p>' + esc(L.mixAssumptions({ area: D.sample.area, roomM2: o.roomM2, longRent: A.longRent, nightly: A.nightly, longOcc: A.longOcc, shortOcc: A.shortOcc, longCost: A.longCost, shortCost: A.shortCost })) + '</p>';
+      if (m > 0) html += '<p><b>Theo tháng (' + m + ' phòng):</b> ' + m + ' phòng × ' + esc(A.longRent) + ' × ' + esc(A.longOcc) + ' phòng có khách, trừ chi phí vận hành ' + esc(A.longCost) + ' doanh thu.</p>';
+      if (n > 0) html += '<p><b>Theo đêm (' + n + ' phòng):</b> ' + n + ' phòng × ' + esc(A.nightly) + ' × ' + esc(A.daysPerMonth) + ' đêm × ' + esc(A.shortOcc) + ' đêm có khách, trừ chi phí vận hành ' + esc(A.shortCost) + ' doanh thu.</p>';
       html += '<p>Mỗi tầng, cầu thang, thang máy và hành lang chiếm khoảng ' + esc(A.coreM2Narrow) + '–' + esc(A.coreM2Wide) + ' m². Phần còn lại chia thành ' + per + ' phòng, mỗi phòng khoảng ' + esc(o.roomM2) + ' m² (gồm nhà vệ sinh).</p>';
       html += '<p><b>' + esc(o.likelihoodLabel) + ':</b> ' + o.reasonsVi.map(esc).join(' ') + '</p>';
       var hi = optOf(sc, 'rebuild-high');
       if (hi && st.opt === 'rebuild-low') html += '<p><b>Thêm một tầng (' + esc(hi.likelihoodLabel) + '):</b> ' + hi.reasonsVi.map(esc).join(' ') + '</p>';
       html += '<p>Mức dự phòng ví dụ: ' + esc(A.contingencyNew) + ' khi xây mới, ' + esc(A.contingencyRenovation) + ' khi cải tạo.</p>';
-      html += '<p>' + esc(L.mixNote) + '</p>';
       calc.innerHTML = html;
     }
+
     function infoLine() {
       var o = curOpt();
-      info.innerHTML = 'Chi phí tham khảo · nhà ví dụ: <b class="num">' + esc(o.costLabel) + '</b> · ' + lkChip(o);
+      info.innerHTML = 'Chi phí tham khảo · nhà ví dụ: <b class="num">' + esc(o.costLabel) + '</b> ' + lkChip(o);
     }
+
     function setOpt(id, focus) {
-      if (id === st.opt) return;
+      if (id === st.opt || order.indexOf(id) === -1) return;
       var prev = curOpt(), prevN = nights(), o;
       st.opt = id; o = curOpt();
       var n = Math.min(o.rooms, Math.round(prevN * o.rooms / prev.rooms));
-      st.tiles = new Array(o.rooms); for (var i = 0; i < o.rooms; i++) st.tiles[i] = i < n;
+      st.lastMixN = Math.max(1, Math.min(o.rooms - 1, Math.round(o.rooms / 2)));
+      setNights(n);
       seg.style.setProperty('--i', order.indexOf(id));
       $$('button', seg).forEach(function (b) { var on_ = b.getAttribute('data-opt') === id; b.setAttribute('aria-checked', String(on_)); b.tabIndex = on_ ? 0 : -1; if (on_ && focus) b.focus(); });
-      buildStack(); infoLine(); st.prevNet = null; update(false);
+      buildStack(); infoLine(); update();
     }
 
     // init
     var o0 = curOpt();
-    st.tiles = new Array(o0.rooms); for (var i = 0; i < o0.rooms; i++) st.tiles[i] = i < Math.min(o0.rooms, D.sample.defaultNightRooms);
-    buildSeg(); buildStack(); infoLine(); assume.textContent = L.mixAssumptions({ area: D.sample.area, roomM2: A.roomM2, longRent: A.longRent, nightly: A.nightly, longOcc: A.longOcc, shortOcc: A.shortOcc, longCost: A.longCost, shortCost: A.shortCost });
-    update(true);
+    setNights(Math.min(o0.rooms, D.sample.defaultNightRooms));
+    buildSeg(); buildStack(); infoLine();
+    assume.textContent = L.mixAssumptions({ area: D.sample.area, roomM2: A.roomM2, longRent: A.longRent, nightly: A.nightly, longOcc: A.longOcc, shortOcc: A.shortOcc, longCost: A.longCost, shortCost: A.shortCost });
+    update();
 
-    on(seg, 'click', function (e) { var b = e.target.closest ? e.target.closest('button[data-opt]') : null; if (b) { touch(); setOpt(b.getAttribute('data-opt'), false); } });
+    on(seg, 'click', function (e) { var b = e.target.closest ? e.target.closest('button[data-opt]') : null; if (b) setOpt(b.getAttribute('data-opt'), false); });
     on(seg, 'keydown', function (e) {
       var k = e.key; if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'ArrowDown' && k !== 'ArrowUp') return;
       e.preventDefault(); var i = order.indexOf(st.opt), j = (k === 'ArrowRight' || k === 'ArrowDown') ? i + 1 : i - 1;
       if (j >= 0 && j < order.length) setOpt(order[j], true);
     });
+    if (rfOpts) {
+      on(rfOpts, 'click', function (e) {
+        var li = e.target.closest ? e.target.closest('[data-rf-opt]') : null;
+        if (li) setOpt(li.getAttribute('data-rf-opt'), false);
+      });
+      on(rfOpts, 'keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var li = e.target.closest ? e.target.closest('[data-rf-opt].clickable') : null;
+        if (li) { e.preventDefault(); setOpt(li.getAttribute('data-rf-opt'), false); }
+      });
+    }
     on(stack, 'click', function (e) {
       var t = e.target.closest ? e.target.closest('.tile') : null; if (!t) return;
-      touch(); var i = +t.getAttribute('data-i'); st.tiles[i] = !st.tiles[i];
-      t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); update(false);
+      var i = +t.getAttribute('data-i'); st.tiles[i] = !st.tiles[i];
+      t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); update();
     });
-    on(rng, 'input', function () { touch(); setNights(+rng.value); update(false); });
-    on(minus, 'click', function () { touch(); setNights(Math.max(0, nights() - 1)); update(false); });
-    on(plus, 'click', function () { touch(); setNights(Math.min(curOpt().rooms, nights() + 1)); update(false); });
+    // Tháng / Đêm toggle buttons above diagram: toggle on/off!
+    if (togMonth) {
+      on(togMonth, 'click', function () {
+        var o = curOpt(), n = nights(), m = o.rooms - n;
+        // If Tháng is currently ON (m > 0), toggle Tháng OFF (all Đêm); if OFF (m === 0), turn Tháng ON (all Tháng or restore mix)
+        if (m > 0) setNights(o.rooms);
+        else setNights(0);
+        update();
+      });
+    }
+    if (togNight) {
+      on(togNight, 'click', function () {
+        var o = curOpt(), n = nights();
+        // If Đêm is currently ON (n > 0), toggle Đêm OFF (all Tháng); if OFF (n === 0), turn Đêm ON (all Đêm)
+        if (n > 0) setNights(0);
+        else setNights(o.rooms);
+        update();
+      });
+    }
+    if (pseg) {
+      on(pseg, 'click', function (e) {
+        var b = e.target.closest ? e.target.closest('button[data-preset]') : null; if (!b) return;
+        var o = curOpt(), p = b.getAttribute('data-preset');
+        if (p === 'month') setNights(0);
+        else if (p === 'night') setNights(o.rooms);
+        else setNights(Math.max(1, Math.min(o.rooms - 1, st.lastMixN || Math.round(o.rooms / 2))));
+        update();
+      });
+    }
+    if (mixTbody) {
+      on(mixTbody, 'click', function (e) {
+        var tr = e.target.closest ? e.target.closest('tr[data-n]') : null;
+        if (!tr) return;
+        setNights(+tr.getAttribute('data-n')); update();
+      });
+      on(mixTbody, 'keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var tr = e.target.closest ? e.target.closest('tr[data-n]') : null;
+        if (!tr) return;
+        e.preventDefault(); setNights(+tr.getAttribute('data-n')); update();
+      });
+    }
+    on(rng, 'input', function () { setNights(+rng.value); update(); });
+    on(minus, 'click', function () { setNights(Math.max(0, nights() - 1)); update(); });
+    on(plus, 'click', function () { setNights(Math.min(curOpt().rooms, nights() + 1)); update(); });
   }
 
   /* ---------- validation helper (shared by contact step and waitlist) ---------- */
