@@ -185,6 +185,10 @@ button{font:inherit;color:inherit}
 .ledger-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);font-size:.9375rem;vertical-align:top}
 .ledger-tbl td.basis{color:var(--ink-2);font-size:.875rem}
 .ledger-tbl td.r{font-weight:600}
+.ledger-tbl tr.grp td{background:#f5efe4;font:600 .78rem/1.3 var(--f-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2);padding:7px 8px;border-bottom:1px solid var(--line)}
+.ledger-tbl tr.sum-row td{background:var(--hl-soft);font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0}
+.opex-box{margin-top:20px}
+.opex-sub{font-size:.875rem;color:var(--ink-2)}
 .ledger-foot{margin:12px 0 0;font-size:.9rem;color:var(--ink-2)}
 
 .hc-wrap{margin-top:20px;padding:18px 20px;background:var(--yellow-soft);border:1.5px dashed var(--dot);border-radius:var(--r-box)}
@@ -448,6 +452,28 @@ details.assump-all[open] summary::after{content:"−"}
         </table>
         <p class="assume" id="assume"></p>
       </div>
+    </div>
+
+    <!-- Itemized monthly operating expenses ledger (live-synced with active Tháng/Đêm mix) -->
+    <div class="ledger-box opex-box" id="opexBox">
+      <div class="ledger-head">
+        <div>
+          <h3>Chi phí vận hành mỗi tháng (ví dụ)</h3>
+          <span class="opex-sub" id="opexSub">—</span>
+        </div>
+        <div class="ledger-total num" id="opexTotal">—</div>
+      </div>
+      <table class="ledger-tbl" aria-label="Bảng chi phí vận hành mỗi tháng theo cách chia phòng">
+        <thead>
+          <tr>
+            <th scope="col">Khoản chi</th>
+            <th scope="col">Cách tính ví dụ</th>
+            <th scope="col" class="r">Tham khảo/tháng</th>
+          </tr>
+        </thead>
+        <tbody id="opexBody"></tbody>
+      </table>
+      <p class="ledger-foot" id="opexFoot"></p>
     </div>
 
     <p class="tax-notice" id="taxNotice"></p>
@@ -903,6 +929,70 @@ details.assump-all[open] summary::after{content:"−"}
 
     // Keep Section 02 isometric SVG room colors & floor detail synced live
     renderAxon();
+
+    // Update itemized monthly operating expenses ledger inside Section 04
+    renderOpexLedger(sc, o, m, n, row);
+  }
+
+  function fmtM(v) {
+    if (v >= 10) return Math.round(v).toString();
+    return v.toFixed(1).replace('.', ',');
+  }
+  function fmtRange(lo, hi) {
+    if (lo < 0.05 && hi < 0.05) return '0 triệu';
+    var a = fmtM(lo), b = fmtM(hi);
+    return (a === b ? a : a + '–' + b) + ' triệu';
+  }
+  function renderOpexLedger(sc, o, m, n, row) {
+    var body = $('#opexBody');
+    if (!body) return;
+    // Derive exact monthly vs nightly gross ranges from SAMPLE_DATA endpoints (0 nights = all monthly, o.rooms nights = all nightly)
+    var allM = o.mix[0].grossMonthly;
+    var allN = o.mix[o.rooms].grossMonthly;
+    var mShare = o.rooms ? m / o.rooms : 0;
+    var nShare = o.rooms ? n / o.rooms : 0;
+    var mGross = { lo: allM.low * mShare, hi: allM.high * mShare };
+    var nGross = { lo: allN.low * nShare, hi: allN.high * nShare };
+
+    var totalOpexLo = Math.max(0, row.grossMonthly.low - row.netMonthly.low);
+    var totalOpexHi = Math.max(0, row.grossMonthly.high - row.netMonthly.high);
+
+    $('#opexSub').textContent = 'Theo cách chia hiện tại: ' + m + ' phòng theo tháng · ' + n + ' phòng theo đêm';
+    $('#opexTotal').textContent = fmtRange(totalOpexLo, totalOpexHi);
+
+    var html = '';
+    if (m > 0) {
+      html += '<tr class="grp"><td colspan="3">Phòng theo tháng · ' + m + ' phòng (trước chi phí ~' + fmtRange(mGross.lo, mGross.hi) + ')</td></tr>';
+      [
+        ['Vận hành chung (quản lý, wifi, rác, khu chung)', '13% doanh thu theo tháng (khách tự trả điện nước riêng)', 0.13],
+        ['Sửa chữa, bảo trì', '5% doanh thu theo tháng', 0.05],
+        ['Quỹ thay nội thất', '3% doanh thu theo tháng', 0.03]
+      ].forEach(function (it) {
+        html += '<tr><td><b>' + esc(it[0]) + '</b></td><td class="basis">' + esc(it[1]) + '</td><td class="r num">' + esc(fmtRange(mGross.lo * it[2], mGross.hi * it[2])) + '</td></tr>';
+      });
+    }
+    if (n > 0) {
+      html += '<tr class="grp"><td colspan="3">Phòng theo đêm · ' + n + ' phòng (trước chi phí ~' + fmtRange(nGross.lo, nGross.hi) + ')</td></tr>';
+      [
+        ['Phí trang đặt phòng (Airbnb)', '15,5% doanh thu theo đêm', 0.155],
+        ['Dọn phòng, giặt đồ vải', '7,5% doanh thu theo đêm (thường 5–10%)', 0.075],
+        ['Điện, nước, wifi', '5% doanh thu theo đêm (chủ nhà trả)', 0.05],
+        ['Đồ dùng cho khách (xà phòng, giấy, nước)', '2% doanh thu theo đêm', 0.02],
+        ['Sửa chữa, bảo trì', '5% doanh thu theo đêm', 0.05],
+        ['Quỹ thay nội thất', '3% doanh thu theo đêm', 0.03]
+      ].forEach(function (it) {
+        html += '<tr><td><b>' + esc(it[0]) + '</b></td><td class="basis">' + esc(it[1]) + '</td><td class="r num">' + esc(fmtRange(nGross.lo * it[2], nGross.hi * it[2])) + '</td></tr>';
+      });
+    }
+    html += '<tr style="border-top:1.5px solid var(--ink)"><td><b>Tổng doanh thu trước chi phí</b></td><td class="basis">Cả ' + o.rooms + ' phòng</td><td class="r num">' + esc(row.grossLabel) + '</td></tr>';
+    html += '<tr><td><b>Trừ tổng chi phí vận hành</b></td><td class="basis">' + (m > 0 && n > 0 ? '21% theo tháng · 38% theo đêm' : (n > 0 ? '38% doanh thu theo đêm' : '21% doanh thu theo tháng')) + '</td><td class="r num">−' + esc(fmtRange(totalOpexLo, totalOpexHi)) + '</td></tr>';
+    html += '<tr class="sum-row"><td><b>Còn lại mỗi tháng (ví dụ)</b></td><td class="basis">Trước thuế cho thuê</td><td class="r num">' + esc(row.netLabel) + '</td></tr>';
+    body.innerHTML = html;
+
+    var mgmtNote = n > 0
+      ? 'Lưu ý: báo cáo giả định chủ nhà tự vận hành phòng theo đêm. Nếu thuê người quản lý hoặc đồng chủ nhà, phí thường khoảng 10% doanh thu theo đêm (chưa tính vào tổng trên). '
+      : '';
+    $('#opexFoot').textContent = mgmtNote + 'Các khoản chi là ví dụ tham khảo theo tỷ lệ giả định, không phải báo giá hay cam kết.';
   }
 
   // Build personalized Section 05 questions based on initial 9 answers (mirrors calc.ts pickQuestions)
