@@ -289,7 +289,7 @@ h1.hero-h .w{display:inline-block}
   html.has-scrolled .stag:not(.in) .conn .mk{stroke-dashoffset:1}
   .hc-tick path{stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 520ms var(--ease-out-expo) calc(var(--i,0) * 120ms + 120ms)}
   html.has-scrolled .hclist:not(.in) .hc-tick path{stroke-dashoffset:1}
-  .tile.pop{animation:tilepop 240ms var(--ease-spring)}
+  .tile.is-pop{animation:tilepop 240ms var(--ease-spring)}
   @keyframes tilepop{from{transform:scale(.96)}to{transform:none}}
   .sketch .s-a path{stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 900ms var(--ease-out-expo) 200ms}
   html.has-scrolled .reveal:not(.in) .sketch .s-a path{stroke-dashoffset:1}
@@ -1433,7 +1433,7 @@ h1.hero-h .w{display:inline-block}
     on(stack, 'click', function (e) {
       var t = e.target.closest ? e.target.closest('.tile') : null; if (!t) return;
       var i = +t.getAttribute('data-i'); st.tiles[i] = !st.tiles[i];
-      t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); update();
+      t.classList.remove('is-pop'); void t.offsetWidth; t.classList.add('is-pop'); update();
     });
     // Tháng / Đêm toggle buttons above diagram: toggle on/off!
     if (togMonth) {
