@@ -347,12 +347,12 @@ details.assump-all[open] summary::after{content:"−"}
         <p class="st-s" id="stRoomsSub">—</p>
       </div>
       <div class="stat">
-        <div class="st-l">Chi phí tham khảo (ví dụ)</div>
+        <div class="st-l">Tổng mức đầu tư (dự toán)</div>
         <div class="st-v num" id="stCost">—</div>
         <p class="st-s" id="stCostSub">—</p>
       </div>
       <div class="stat hi">
-        <div class="st-l">Lợi nhuận gộp / tháng (trước thuế)</div>
+        <div class="st-l">Lợi nhuận gộp trước thuế / tháng</div>
         <div class="st-v num" id="stNet">—</div>
         <p class="st-s" id="stNetSub">—</p>
       </div>
@@ -395,12 +395,12 @@ details.assump-all[open] summary::after{content:"−"}
     </div>
   </section>
 
-  <!-- 03 · CHI PHÍ -->
+  <!-- 03 · TỔNG MỨC ĐẦU TƯ -->
   <section class="rep-sec" id="s3" aria-labelledby="s3h">
-    <p class="eyebrow"><span class="fol">03</span><span class="t">Chi phí</span></p>
-    <h2 id="s3h">Chi phí tham khảo cho từng cách</h2>
-    <p class="rep-lead">Tổng chi phí đã tách riêng từng hạng mục chính — kể cả thang máy, PCCC, nội thất và dự phòng — để anh/chị có khung đối chiếu khi đọc báo giá nhà thầu.</p>
-    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để xem bảng chi phí"></div>
+    <p class="eyebrow"><span class="fol">03</span><span class="t">Tổng mức đầu tư</span></p>
+    <h2 id="s3h">Dự toán tổng mức đầu tư theo phương án</h2>
+    <p class="rep-lead">Tổng mức đầu tư được bóc tách theo từng hạng mục chính — bao gồm thang máy, PCCC, nội thất và chi phí dự phòng — làm cơ sở đối chiếu khi thẩm định báo giá nhà thầu.</p>
+    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn phương án để xem dự toán đầu tư"></div>
     <div class="ledger-box">
       <div class="ledger-head">
         <div>
@@ -409,12 +409,12 @@ details.assump-all[open] summary::after{content:"−"}
         </div>
         <div class="ledger-total num" id="ledgerTotal">—</div>
       </div>
-      <table class="ledger-tbl" aria-label="Bảng hạng mục chi phí tham khảo">
+      <table class="ledger-tbl" aria-label="Bảng dự toán hạng mục đầu tư xây dựng">
         <thead>
           <tr>
-            <th scope="col">Hạng mục</th>
-            <th scope="col">Cách tính ví dụ</th>
-            <th scope="col" class="r">Tham khảo</th>
+            <th scope="col">Hạng mục đầu tư</th>
+            <th scope="col">Cơ sở dự toán</th>
+            <th scope="col" class="r">Giá trị dự kiến</th>
           </tr>
         </thead>
         <tbody id="ledgerBody"></tbody>
@@ -424,29 +424,29 @@ details.assump-all[open] summary::after{content:"−"}
 
     <div class="hc-wrap">
       <div class="hc-head">
-        <h3>Danh sách 8 khoản báo giá thường bỏ sót</h3>
-        <span class="hc-cnt num" id="hcCnt">Đã đánh dấu 0/8 khoản</span>
+        <h3>8 khoản mục báo giá thi công thường bỏ sót</h3>
+        <span class="hc-cnt num" id="hcCnt">Đã đối chiếu 0/8 khoản</span>
       </div>
-      <p style="font-size:.9375rem;color:var(--ink-2);margin:0 0 12px">Khi nhận báo giá từ nhà thầu, anh/chị tích từng mục dưới đây để kiểm tra xem họ đã tính đủ hay chưa:</p>
+      <p style="font-size:.9375rem;color:var(--ink-2);margin:0 0 12px">Khi đối chiếu báo giá từ nhà thầu, anh/chị đánh dấu từng khoản mục dưới đây để kiểm tra phạm vi đã bao gồm hay chưa:</p>
       <ul class="hc-grid" id="hcChecks"></ul>
     </div>
   </section>
 
-  <!-- 04 · THU NHẬP THAM KHẢO -->
+  <!-- 04 · DOANH THU & LỢI NHUẬN GỘP -->
   <section class="rep-sec" id="s4" aria-labelledby="s4h">
-    <p class="eyebrow"><span class="fol">04</span><span class="t">Thu nhập tham khảo</span></p>
-    <h2 id="s4h">Theo tháng hay theo đêm: thử chia phòng</h2>
-    <p class="rep-lead" id="s4Lead">Chạm từng phòng, kéo thanh trượt hoặc bấm hàng trong bảng để so sánh thu nhập tham khảo theo từng cách chia phòng.</p>
+    <p class="eyebrow"><span class="fol">04</span><span class="t">Doanh thu &amp; Lợi nhuận gộp</span></p>
+    <h2 id="s4h">Khai thác dài hạn hay ngắn hạn: phân tích doanh thu &amp; lợi nhuận</h2>
+    <p class="rep-lead" id="s4Lead">Chạm từng phòng, kéo thanh trượt hoặc chọn hàng trong bảng để so sánh doanh thu gộp, chi phí vận hành và lợi nhuận gộp trước thuế theo từng cơ cấu phòng.</p>
 
-    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn cách làm để tính thu nhập"></div>
+    <div class="opt-tabs" data-opt-tabs role="group" aria-label="Chọn phương án để tính doanh thu và lợi nhuận"></div>
 
     <!-- High-impact Equation Strip + Stacked Margin Bar -->
     <div class="eq-card" id="eqCard" aria-live="polite">
       <div class="eq-row">
         <div class="eq-cell">
-          <div class="eq-l">Doanh thu (trước chi phí)</div>
+          <div class="eq-l">Doanh thu gộp</div>
           <div class="eq-v num" id="eqGross">—</div>
-          <p class="eq-s" id="eqGrossSub">Cả 9 phòng · ví dụ</p>
+          <p class="eq-s" id="eqGrossSub">Cả 9 phòng · tham khảo</p>
         </div>
         <div class="eq-op" aria-hidden="true">−</div>
         <div class="eq-cell">
@@ -456,7 +456,7 @@ details.assump-all[open] summary::after{content:"−"}
         </div>
         <div class="eq-op" aria-hidden="true">=</div>
         <div class="eq-cell res">
-          <div class="eq-l">Lợi nhuận gộp (trước thuế)</div>
+          <div class="eq-l">Lợi nhuận gộp trước thuế</div>
           <div class="eq-v num" id="eqProfit">—</div>
           <p class="eq-s num" id="eqProfitSub">—</p>
         </div>
@@ -467,8 +467,8 @@ details.assump-all[open] summary::after{content:"−"}
           <div class="eq-seg-c" id="eqSegC" style="width:34%"></div>
         </div>
         <div class="eq-bar-leg">
-          <span>Biên lợi nhuận gộp: <b id="eqMarginPct">—</b> doanh thu</span>
-          <span>Chi phí vận hành: <b id="eqCostPct">—</b> doanh thu</span>
+          <span>Biên lợi nhuận gộp: <b id="eqMarginPct">—</b> doanh thu gộp</span>
+          <span>Tỷ lệ chi phí vận hành: <b id="eqCostPct">—</b> doanh thu gộp</span>
         </div>
       </div>
     </div>
@@ -493,13 +493,13 @@ details.assump-all[open] summary::after{content:"−"}
           <p class="readout num" id="readout" aria-live="off"></p>
         </div>
         <span class="sr" id="outLive" aria-live="polite"></span>
-        <table class="mix-tbl" aria-label="Bảng thu nhập tham khảo theo từng cách chia phòng">
+        <table class="mix-tbl" aria-label="Bảng phân tích doanh thu gộp và lợi nhuận gộp theo cơ cấu phòng">
           <thead>
             <tr>
               <th scope="col">Theo tháng</th>
               <th scope="col">Theo đêm</th>
-              <th scope="col" class="num-col">Lợi nhuận gộp (trước thuế)</th>
-              <th scope="col" class="num-col">Doanh thu (trước chi phí)</th>
+              <th scope="col" class="num-col">Lợi nhuận gộp trước thuế</th>
+              <th scope="col" class="num-col">Doanh thu gộp</th>
             </tr>
           </thead>
           <tbody id="mixTbody"></tbody>
@@ -512,17 +512,17 @@ details.assump-all[open] summary::after{content:"−"}
     <div class="ledger-box opex-box" id="opexBox">
       <div class="ledger-head">
         <div>
-          <h3>Chi phí vận hành mỗi tháng (ví dụ)</h3>
+          <h3>Bảng chi tiết chi phí vận hành hàng tháng</h3>
           <span class="opex-sub" id="opexSub">—</span>
         </div>
         <div class="ledger-total num" id="opexTotal">—</div>
       </div>
-      <table class="ledger-tbl" aria-label="Bảng chi phí vận hành mỗi tháng theo cách chia phòng">
+      <table class="ledger-tbl" aria-label="Bảng chi tiết chi phí vận hành hàng tháng theo cơ cấu phòng">
         <thead>
           <tr>
-            <th scope="col">Khoản chi</th>
-            <th scope="col">Cách tính ví dụ</th>
-            <th scope="col" class="r">Tham khảo/tháng</th>
+            <th scope="col">Khoản mục chi phí</th>
+            <th scope="col">Cơ sở tính toán</th>
+            <th scope="col" class="r">Dự kiến / tháng</th>
           </tr>
         </thead>
         <tbody id="opexBody"></tbody>
@@ -925,7 +925,7 @@ details.assump-all[open] summary::after{content:"−"}
     $('#ledgerBody').innerHTML = o.lines.map(function (ln) {
       return '<tr><td><b>' + esc(ln.labelVi) + '</b></td><td class="basis">' + esc(ln.basisVi) + '</td><td class="r num">' + esc(ln.valueLabel) + '</td></tr>';
     }).join('');
-    $('#ledgerFoot').textContent = 'Khoảng tổng (' + o.costLabel + ') đã gồm mức dự phòng ví dụ ' + Math.round(o.contingencyRate * 100) + '% cho sai khác thiết kế và vật tư. Đây là số tham khảo, không phải báo giá hay cam kết.';
+    $('#ledgerFoot').textContent = 'Tổng mức đầu tư dự kiến (' + o.costLabel + ') đã bao gồm chi phí dự phòng ' + Math.round(o.contingencyRate * 100) + '% cho biến động thiết kế và vật tư. Đây là số liệu dự toán tham khảo, không phải báo giá hay cam kết.';
   }
 
   function renderMixSection(sc, o) {
@@ -947,8 +947,8 @@ details.assump-all[open] summary::after{content:"−"}
       return '<tr data-n="' + row.nightRooms + '" tabindex="0" aria-selected="false"><td>' + row.monthRooms + ' phòng</td><td>' + row.nightRooms + ' phòng</td><td class="num-col">' + esc(row.netLabel) + '</td><td class="num-col">' + esc(row.grossLabel) + '</td></tr>';
     }).join('');
     $('#tblCap').textContent = 'Ví dụ ' + o.rooms + ' phòng · ' + sc.plot.label + ', ' + (o.id === 'convert' ? 'cải tạo ' + o.floors + ' tầng' : o.floors + ' tầng + tum');
-    $('#assume').textContent = 'Giả định: khu vực ' + ans.area + ', phòng ~' + o.roomM2 + ' m². Theo tháng ' + A.longRent + '/phòng, ' + A.longOcc + ' có khách, chi phí ' + A.longCost + '. Theo đêm ' + A.nightly + '/đêm, ' + A.shortOcc + ' có khách, chi phí ' + A.shortCost + '.';
-    $('#taxNotice').innerHTML = '<b>Lưu ý về thuế cho thuê:</b> ' + esc(rentLead[ans.rent] || rentLead.both) + ', nếu tổng doanh thu cho thuê vượt ngưỡng chịu thuế hiện hành trong năm, anh/chị nên hỏi tư vấn thuế về cách kê khai và mức nộp. Các con số thu nhập tham khảo trên chưa trừ thuế, và không phải cam kết về tiền thuê hay thu nhập.';
+    $('#assume').textContent = 'Cơ sở giả định: khu vực ' + ans.area + ', diện tích phòng ~' + o.roomM2 + ' m². Dài hạn ' + A.longRent + '/phòng, công suất ' + A.longOcc + ', chi phí vận hành ' + A.longCost + ' doanh thu gộp. Ngắn hạn ' + A.nightly + '/đêm, công suất ' + A.shortOcc + ', chi phí vận hành ' + A.shortCost + ' doanh thu gộp.';
+    $('#taxNotice').innerHTML = '<b>Lưu ý nghĩa vụ thuế (GTGT &amp; TNCN cho thuê tài sản):</b> ' + esc(rentLead[ans.rent] || rentLead.both) + ', nếu tổng doanh thu cho thuê vượt ngưỡng chịu thuế hiện hành trong năm, chủ nhà cần kê khai và nộp thuế theo quy định (nên tham vấn kế toán hoặc tư vấn thuế). Các chỉ tiêu lợi nhuận gộp trên là số liệu trước thuế, mang tính tham khảo và không phải cam kết.';
   }
 
   function updateMixAndSummary() {
@@ -968,7 +968,7 @@ details.assump-all[open] summary::after{content:"−"}
     rng.style.setProperty('--p', (o.rooms ? n / o.rooms * 100 : 0) + '%');
     $('#minus').disabled = n <= 0; $('#plus').disabled = n >= o.rooms;
     $('#readout').textContent = m + ' tháng · ' + n + ' đêm';
-    $('#outLive').textContent = 'Còn lại mỗi tháng khoảng ' + row.netLabel + ', ví dụ';
+    $('#outLive').textContent = 'Lợi nhuận gộp trước thuế khoảng ' + row.netLabel + ' mỗi tháng';
     $$('tr[data-n]', $('#mixTbody')).forEach(function (tr) {
       tr.setAttribute('aria-selected', String(+tr.getAttribute('data-n') === n));
     });
@@ -1019,53 +1019,53 @@ details.assump-all[open] summary::after{content:"−"}
     var yrLo = Math.round((row.netMonthly.low * 12) / 10) * 10;
     var yrHi = Math.round((row.netMonthly.high * 12) / 10) * 10;
     $('#eqGross').textContent = row.grossLabel;
-    $('#eqGrossSub').textContent = 'Cả ' + o.rooms + ' phòng · tham khảo';
+    $('#eqGrossSub').textContent = 'Cả ' + o.rooms + ' phòng · dự kiến/tháng';
     $('#eqOpex').textContent = '−' + fmtRange(totalOpexLo, totalOpexHi);
-    $('#eqOpexSub').textContent = m > 0 && n > 0 ? '21% tháng · 38% đêm' : (n > 0 ? '38% doanh thu đêm' : '21% doanh thu tháng');
+    $('#eqOpexSub').textContent = m > 0 && n > 0 ? '21% dài hạn · 38% ngắn hạn' : (n > 0 ? '38% doanh thu gộp ngắn hạn' : '21% doanh thu gộp dài hạn');
     $('#eqProfit').textContent = row.netLabel + '/tháng';
-    $('#eqProfitSub').textContent = '≈ ' + yrLo + '–' + yrHi + ' triệu/năm · chưa trừ thuế';
+    $('#eqProfitSub').textContent = '≈ ' + yrLo + '–' + yrHi + ' triệu/năm · trước thuế GTGT & TNCN';
     $('#eqSegP').style.width = marginPct + '%';
     $('#eqSegC').style.width = costPct + '%';
     $('#eqMarginPct').textContent = marginPct + '%';
     $('#eqCostPct').textContent = costPct + '%';
-    $('#eqBarImg').setAttribute('aria-label', 'Biên lợi nhuận gộp ' + marginPct + '%, chi phí vận hành ' + costPct + '% doanh thu');
+    $('#eqBarImg').setAttribute('aria-label', 'Biên lợi nhuận gộp ' + marginPct + '%, tỷ lệ chi phí vận hành ' + costPct + '% doanh thu gộp');
 
-    $('#opexSub').textContent = 'Theo cách chia hiện tại: ' + m + ' phòng theo tháng · ' + n + ' phòng theo đêm';
+    $('#opexSub').textContent = 'Theo cơ cấu hiện tại: ' + m + ' phòng dài hạn (theo tháng) · ' + n + ' phòng ngắn hạn (theo đêm)';
     $('#opexTotal').textContent = fmtRange(totalOpexLo, totalOpexHi);
 
     var html = '';
     if (m > 0) {
-      html += '<tr class="grp"><td colspan="3">Phòng theo tháng · ' + m + ' phòng (trước chi phí ~' + fmtRange(mGross.lo, mGross.hi) + ')</td></tr>';
+      html += '<tr class="grp"><td colspan="3">Khai thác dài hạn · ' + m + ' phòng (doanh thu gộp ~' + fmtRange(mGross.lo, mGross.hi) + ')</td></tr>';
       [
-        ['Vận hành chung (quản lý, wifi, rác, khu chung)', '13% doanh thu theo tháng (khách tự trả điện nước riêng)', 0.13],
-        ['Sửa chữa, bảo trì', '5% doanh thu theo tháng', 0.05],
-        ['Quỹ thay nội thất', '3% doanh thu theo tháng', 0.03]
+        ['Chi phí quản lý & tiện ích chung (wifi, vệ sinh, rác, khu chung)', '13% doanh thu gộp dài hạn (khách tự thanh toán điện nước theo đồng hồ riêng)', 0.13],
+        ['Chi phí sửa chữa, bảo trì định kỳ', '5% doanh thu gộp dài hạn', 0.05],
+        ['Trích lập quỹ thay thế nội thất (FF&E)', '3% doanh thu gộp dài hạn', 0.03]
       ].forEach(function (it) {
         html += '<tr><td><b>' + esc(it[0]) + '</b></td><td class="basis">' + esc(it[1]) + '</td><td class="r num">' + esc(fmtRange(mGross.lo * it[2], mGross.hi * it[2])) + '</td></tr>';
       });
     }
     if (n > 0) {
-      html += '<tr class="grp"><td colspan="3">Phòng theo đêm · ' + n + ' phòng (trước chi phí ~' + fmtRange(nGross.lo, nGross.hi) + ')</td></tr>';
+      html += '<tr class="grp"><td colspan="3">Khai thác ngắn hạn · ' + n + ' phòng (doanh thu gộp ~' + fmtRange(nGross.lo, nGross.hi) + ')</td></tr>';
       [
-        ['Phí trang đặt phòng (Airbnb)', '15,5% doanh thu theo đêm', 0.155],
-        ['Dọn phòng, giặt đồ vải', '7,5% doanh thu theo đêm (thường 5–10%)', 0.075],
-        ['Điện, nước, wifi', '5% doanh thu theo đêm (chủ nhà trả)', 0.05],
-        ['Đồ dùng cho khách (xà phòng, giấy, nước)', '2% doanh thu theo đêm', 0.02],
-        ['Sửa chữa, bảo trì', '5% doanh thu theo đêm', 0.05],
-        ['Quỹ thay nội thất', '3% doanh thu theo đêm', 0.03]
+        ['Phí sàn đặt phòng trực tuyến (OTA — Airbnb)', '15,5% doanh thu gộp ngắn hạn', 0.155],
+        ['Chi phí vệ sinh phòng & giặt là', '7,5% doanh thu gộp ngắn hạn (biên độ 5–10%)', 0.075],
+        ['Chi phí điện, nước, internet (phòng ngắn hạn)', '5% doanh thu gộp ngắn hạn (chủ nhà chi trả)', 0.05],
+        ['Vật tư tiêu hao cho khách (amenities)', '2% doanh thu gộp ngắn hạn', 0.02],
+        ['Chi phí sửa chữa, bảo trì định kỳ', '5% doanh thu gộp ngắn hạn', 0.05],
+        ['Trích lập quỹ thay thế nội thất (FF&E)', '3% doanh thu gộp ngắn hạn', 0.03]
       ].forEach(function (it) {
         html += '<tr><td><b>' + esc(it[0]) + '</b></td><td class="basis">' + esc(it[1]) + '</td><td class="r num">' + esc(fmtRange(nGross.lo * it[2], nGross.hi * it[2])) + '</td></tr>';
       });
     }
-    html += '<tr style="border-top:1.5px solid var(--ink)"><td><b>Tổng doanh thu trước chi phí</b></td><td class="basis">Cả ' + o.rooms + ' phòng</td><td class="r num">' + esc(row.grossLabel) + '</td></tr>';
-    html += '<tr><td><b>Trừ tổng chi phí vận hành</b></td><td class="basis">' + (m > 0 && n > 0 ? '21% theo tháng · 38% theo đêm' : (n > 0 ? '38% doanh thu theo đêm' : '21% doanh thu theo tháng')) + '</td><td class="r num">−' + esc(fmtRange(totalOpexLo, totalOpexHi)) + '</td></tr>';
-    html += '<tr class="sum-row"><td><b>Lợi nhuận gộp (trước thuế)</b></td><td class="basis">Doanh thu − Chi phí vận hành (ví dụ)</td><td class="r num">' + esc(row.netLabel) + '</td></tr>';
+    html += '<tr style="border-top:1.5px solid var(--ink)"><td><b>Tổng doanh thu gộp</b></td><td class="basis">Toàn bộ ' + o.rooms + ' phòng</td><td class="r num">' + esc(row.grossLabel) + '</td></tr>';
+    html += '<tr><td><b>Trừ: Tổng chi phí vận hành</b></td><td class="basis">' + (m > 0 && n > 0 ? '21% dài hạn · 38% ngắn hạn' : (n > 0 ? '38% doanh thu gộp ngắn hạn' : '21% doanh thu gộp dài hạn')) + '</td><td class="r num">−' + esc(fmtRange(totalOpexLo, totalOpexHi)) + '</td></tr>';
+    html += '<tr class="sum-row"><td><b>Lợi nhuận gộp trước thuế</b></td><td class="basis">Doanh thu gộp − Chi phí vận hành</td><td class="r num">' + esc(row.netLabel) + '</td></tr>';
     body.innerHTML = html;
 
     var mgmtNote = n > 0
-      ? 'Lưu ý: báo cáo giả định chủ nhà tự vận hành phòng theo đêm. Nếu thuê người quản lý hoặc đồng chủ nhà, phí thường khoảng 10% doanh thu theo đêm (chưa tính vào tổng trên). '
+      ? 'Ghi chú: dự toán giả định chủ nhà trực tiếp vận hành phòng ngắn hạn. Trường hợp thuê đơn vị quản lý / đồng chủ nhà, phí quản lý thường khoảng 10% doanh thu gộp ngắn hạn (chưa hạch toán trong bảng trên). '
       : '';
-    $('#opexFoot').textContent = mgmtNote + 'Các khoản chi là ví dụ tham khảo theo tỷ lệ giả định, không phải báo giá hay cam kết.';
+    $('#opexFoot').textContent = mgmtNote + 'Các khoản mục chi phí được tính theo tỷ lệ giả định tham khảo, chưa bao gồm khấu hao tài sản cố định, chi phí lãi vay (nếu có) và thuế thu nhập.';
   }
 
   // Build personalized Section 05 questions based on initial 9 answers (mirrors calc.ts pickQuestions)
@@ -1116,7 +1116,7 @@ details.assump-all[open] summary::after{content:"−"}
         '<div class="oc-top">' + lkChip(opt) + (active ? '<span class="oc-sel">Đang xem</span>' : '') + '</div>' +
         '<h3>' + esc(optTitle(opt)) + '</h3>' +
         '<div class="oc-cost num">' + esc(opt.costLabel) + '</div>' +
-        '<div class="oc-meta">Diện tích sàn ~' + opt.gfaM2 + ' m² · Dự phòng ' + Math.round(opt.contingencyRate * 100) + '%</div>' +
+        '<div class="oc-meta">Diện tích sàn ~' + opt.gfaM2 + ' m² · Chi phí dự phòng ' + Math.round(opt.contingencyRate * 100) + '%</div>' +
         '<p class="oc-reasons">' + opt.reasonsVi.map(esc).join(' ') + '</p>' +
         '</button>';
     }).join('');
@@ -1129,17 +1129,17 @@ details.assump-all[open] summary::after{content:"−"}
 
     // All assumptions table
     $('#assumpTbl').innerHTML = [
-      ['Khu vực áp dụng giá thuê ví dụ', ans.area],
-      ['Diện tích phòng trung bình', '~' + o.roomM2 + ' m² (gồm WC)'],
-      ['Giá thuê theo tháng (ví dụ)', A.longRent + '/phòng/tháng'],
-      ['Tỷ lệ lấp đầy theo tháng', A.longOcc],
-      ['Chi phí vận hành theo tháng', A.longCost + ' doanh thu'],
-      ['Giá thuê theo đêm (ví dụ)', A.nightly + '/đêm'],
-      ['Tỷ lệ lấp đầy theo đêm', A.shortOcc + ' (' + A.daysPerMonth + ' ngày/tháng)'],
-      ['Chi phí vận hành theo đêm', A.shortCost + ' doanh thu'],
-      ['Phần lõi thang bộ + thang máy', A.coreM2Narrow + '–' + A.coreM2Wide + ' m²/tầng'],
-      ['Mức dự phòng chi phí', A.contingencyNew + ' xây mới · ' + A.contingencyRenovation + ' cải tạo'],
-      ['Thuế VAT xây dựng tham khảo', A.vat]
+      ['Khu vực áp dụng đơn giá thuê', ans.area],
+      ['Diện tích phòng bình quân', '~' + o.roomM2 + ' m² (gồm WC riêng)'],
+      ['Đơn giá thuê dài hạn (theo tháng)', A.longRent + '/phòng/tháng'],
+      ['Công suất khai thác dài hạn', A.longOcc],
+      ['Tỷ lệ chi phí vận hành (dài hạn)', A.longCost + ' doanh thu gộp'],
+      ['Đơn giá thuê ngắn hạn (theo đêm)', A.nightly + '/đêm'],
+      ['Công suất khai thác ngắn hạn', A.shortOcc + ' (' + A.daysPerMonth + ' ngày/tháng)'],
+      ['Tỷ lệ chi phí vận hành (ngắn hạn)', A.shortCost + ' doanh thu gộp'],
+      ['Diện tích lõi giao thông đứng (thang bộ + thang máy)', A.coreM2Narrow + '–' + A.coreM2Wide + ' m²/tầng'],
+      ['Tỷ lệ chi phí dự phòng đầu tư', A.contingencyNew + ' xây mới · ' + A.contingencyRenovation + ' cải tạo'],
+      ['Thuế GTGT (VAT) xây dựng tham khảo', A.vat]
     ].map(function (r) {
       return '<tr><td>' + esc(r[0]) + '</td><td><b>' + esc(r[1]) + '</b></td></tr>';
     }).join('');
@@ -1164,7 +1164,7 @@ details.assump-all[open] summary::after{content:"−"}
   }).join('');
   hcList.addEventListener('change', function () {
     var checked = $$('input[data-hc]:checked', hcList).length;
-    $('#hcCnt').textContent = 'Đã đánh dấu ' + checked + '/' + D.hiddenCostsVi.length + ' khoản';
+    $('#hcCnt').textContent = 'Đã đối chiếu ' + checked + '/' + D.hiddenCostsVi.length + ' khoản';
   });
 
   // Global delegated option click (works across Section 01 cards + Sections 02, 03, 04 tabs!)
